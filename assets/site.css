@@ -194,3 +194,10 @@ footer a{color:var(--ink)}
 @media (max-width:820px){.demo{grid-template-columns:minmax(0,1fr)}}
 
 h1.long{font-size:clamp(2rem,4.2vw,3.3rem)}
+
+/* both project cards share the same rows, so titles, texts, figures and buttons line up */
+.plates{grid-template-rows:repeat(6,auto);row-gap:0}
+.plate{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:14px;height:auto}
+.facts.two{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.big.three{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr)}
+@media (max-width:760px){.plates{grid-template-rows:none;row-gap:48px}.plate{grid-row:auto;grid-template-rows:none}.big.three{grid-template-columns:minmax(0,1fr)}}
