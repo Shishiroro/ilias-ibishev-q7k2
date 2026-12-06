@@ -169,3 +169,7 @@ footer a{color:var(--ink)}
 .lessons div{border-top:3px solid var(--blue);padding-top:14px}
 .lessons p{color:var(--muted);margin-top:8px;font-size:.98rem}
 @media (max-width:760px){.pair,.lessons{grid-template-columns:minmax(0,1fr)}}
+
+.big-btn{min-height:56px;padding:0 26px;font-size:1.08rem;background:var(--blue);color:#fff;align-self:flex-start;margin-top:auto}
+.big-btn.red{background:var(--red)}
+.plate{height:100%}
