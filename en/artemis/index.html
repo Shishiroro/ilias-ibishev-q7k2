@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Artemis · Ilias Ibishev</title>
+<link rel="alternate" hreflang="fr" href="/ilias-ibishev-q7k2/artemis/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="me" href="/ilias-ibishev-q7k2/en/">Ilias Ibishev</a>
+  <nav aria-label="Pages"><a href="/ilias-ibishev-q7k2/en/lardon/">LARDON</a><a href="/ilias-ibishev-q7k2/en/artemis/" aria-current=page>Artemis</a><a href="/ilias-ibishev-q7k2/en/cv/">Résumé</a><span class="lang" aria-label="Language"><a href="/ilias-ibishev-q7k2/artemis/" hreflang="fr" lang="fr">FR</a><span>EN</span></span></nav>
+</header>
+<main>
+<section class="wrap phead">
+  <div>
+    <h1>Artemis: checking fire-door requests against their technical approvals</h1>
+    <p class="lead" style="margin-top:16px">For every price request, a manufacturer must check, door by door, what its approvals (ATG reports) allow it to sell. Artemis does that reading with the Claude API; the specialist reviews and decides.</p>
+  </div>
+  <ul class="meta">
+    <li><span>Setting</span><span>Independent project</span></li>
+    <li><span>For</span><span>A Belgian wooden door manufacturer</span></li>
+    <li><span>Year</span><span>2026</span></li>
+    <li><span>Team</span><span>Two of us: me on AI, Axel Hoffmann on backend</span></li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <figure class="film rise" style="margin:0">
+    <video controls playsinline muted preload="none" poster="/ilias-ibishev-q7k2/artemis/artemis-demo.jpg" width="1280" height="720"><source src="/ilias-ibishev-q7k2/artemis/artemis-demo.mp4" type="video/mp4"></video>
+    <figcaption class="figcap"><span>1 min 37 demo, no sound, interface in French.</span><span>Fictional example: site, approvals and products are made up.</span></figcaption>
+  </figure>
+</section>
+
+<section class="wrap sec">
+  <h2>How it works</h2>
+  <ol class="route red"><li><h3>The request</h3><p>The salesperson pastes the client's email and adds the attachments: specification, plans, schedule, photos.</p></li><li><h3>The approvals</h3><p>They tick the technical approvals (ATG reports) to compare against. The PDFs are sent to the model page by page, as images.</p></li><li><h3>The questions</h3><p>The model reads everything and asks the specialist the few questions it cannot settle alone.</p></li><li><h3>The report</h3><p>One verdict per door, the cited page of the approval, reservations and questions for the client, as a PDF. Then each door's hardware and the Excel schedule.</p></li></ol>
+</section>
+
+<section class="wrap sec">
+  <ul class="big red">
+    <li><b>62</b><span>doors from a real file checked</span></li>
+    <li><b>≈ 10 min</b><span>for a 52-page specification</span></li>
+    <li><b>43</b><span>releases shipped in 3 weeks</span></li>
+    <li><b>3</b><span>languages: French, English, Dutch</span></li>
+  </ul>
+</section>
+
+<section class="wrap sec">
+  <div class="prose">
+    <div>
+      <h2>My AI choices</h2>
+      <ul class="stack"><li>Python</li><li>Claude API</li><li>Flask · htmx</li><li>SQLite</li><li>pytest</li><li>GitHub Actions</li></ul>
+    </div>
+    <div>
+      <p>Structured outputs: the model fills a fixed JSON schema that the tool turns into a report and a PDF.</p>
+      <p>Checked citations: the tool re-checks every cited approval page itself before showing the report.</p>
+      <p>Controlled cost: prompt caching between the two steps of the analysis, and the cost tracked for each file.</p>
+      <p>The human keeps the decision: the model asks the specialist instead of guessing, and every conclusion points to the approval that supports it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2 style="margin-bottom:24px">The tool</h2>
+  <div class="shots"><figure><img src="/ilias-ibishev-q7k2/artemis/questions.jpg" alt="Questions for the specialist." width="1600" height="992" loading="lazy"><figcaption>Questions for the specialist.</figcaption></figure><figure><img src="/ilias-ibishev-q7k2/artemis/rapport.jpg" alt="The report: one verdict per door." width="1600" height="992" loading="lazy"><figcaption>The report: one verdict per door.</figcaption></figure><figure><img src="/ilias-ibishev-q7k2/artemis/equipement.jpg" alt="The hardware for each door." width="1600" height="992" loading="lazy"><figcaption>The hardware for each door.</figcaption></figure></div>
+  <p class="note">Screenshots of the demo's fictional example. The code is private (client tool); I can walk through it in an interview.</p>
+  <nav class="next" aria-label="Next"><a href="/ilias-ibishev-q7k2/en/lardon/">← LARDON</a><a href="/ilias-ibishev-q7k2/en/cv/">Résumé →</a></nav>
+</section>
+</main>
+<footer class="wrap">
+  <span>Ilias Ibishev · AI engineer · La Louvière, Belgium</span>
+  <span><a href="mailto:ibishev.ilias@outlook.com">ibishev.ilias@outlook.com</a> · <a href="https://github.com/Shishiroro">GitHub</a> · <a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
+</footer>
+</body>
+</html>

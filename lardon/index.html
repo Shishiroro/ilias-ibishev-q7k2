@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>LARDON · Ilias Ibishev</title>
+<link rel="alternate" hreflang="en" href="/ilias-ibishev-q7k2/en/lardon/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="me" href="/ilias-ibishev-q7k2/">Ilias Ibishev</a>
+  <nav aria-label="Pages"><a href="/ilias-ibishev-q7k2/lardon/" aria-current=page>LARDON</a><a href="/ilias-ibishev-q7k2/artemis/">Artemis</a><a href="/ilias-ibishev-q7k2/cv/">CV</a><span class="lang" aria-label="Langue"><span>FR</span><a href="/ilias-ibishev-q7k2/en/lardon/" hreflang="en" lang="en">EN</a></span></nav>
+</header>
+<main>
+<section class="wrap phead">
+  <div>
+    <h1>LARDON : éprouver un détecteur de piste avec des approches synthétiques</h1>
+    <p class="lead" style="margin-top:16px">Un avion qui atterrit par vision doit retrouver la piste dans l'image de sa caméra, et savoir quand cette détection n'est plus fiable. LARDON fabrique les approches qui permettent de le vérifier.</p>
+  </div>
+  <ul class="meta">
+    <li><span>Cadre</span><span>Stage de fin d'études</span></li>
+    <li><span>Lieu</span><span>LAAS-CNRS, Toulouse</span></li>
+    <li><span>Année</span><span>2026</span></li>
+    <li><span>Mon rôle</span><span>Conception du pipeline, de bout en bout</span></li>
+  </ul>
+</section>
+<section class="wrap"><figure class="rise" style="margin:0">
+  <div class="approach" data-auto="0" role="img" aria-label="Illustration : une piste vue de la caméra pendant l'approche, avec la boîte de vérité terrain et la boîte prédite par le détecteur.">
+    <canvas></canvas>
+    <div class="hud tl">KPDX 10L · <span data-hud="dist"></span></div>
+    <div class="hud tr">Faute : <span data-hud="fault"></span></div>
+    <div class="hud bl"><span class="key"><i></i>vérité terrain</span><span class="key"><i class="p"></i>prédiction</span></div>
+    <div class="hud br"><span data-hud="iou"></span></div>
+  </div>
+  <div class="faults" role="group" aria-label="Choisir une faute capteur"></div>
+  <figcaption class="figcap"><span class="legend"><span class="key"><i></i>vérité terrain</span><span class="key"><i class="p"></i>prédiction</span></span><span>Illustration schématique de ce que LARDON produit et mesure, pas un rendu X-Plane.</span><span>Trajectoire perturbée par un processus d'Ornstein-Uhlenbeck.</span></figcaption>
+</figure>
+</section>
+
+<section class="wrap sec">
+  <div class="prose">
+    <div><h2>Le problème</h2></div>
+    <div>
+      <p>Pour évaluer un détecteur et ses moniteurs de sûreté, il faut énormément d'approches : variées, contrôlées, et pour chaque image la position exacte de la piste. En vol réel, on n'obtient ni ce volume, ni les conditions dégradées voulues, ni une vérité terrain fiable.</p>
+      <p>LARDON génère ces approches à la demande. L'utilisateur décrit ses scénarios dans des fichiers XML, lance une commande, et récupère des images, leur vérité terrain et un rapport d'évaluation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2>Le pipeline, en quatre étapes</h2>
+  <ol class="route"><li><h3>Générer</h3><p>Le scénario est décrit par contraintes dans un XML : trajectoire, météo, rendu, fautes. TAF (LAAS-CNRS) en tire des valeurs avec le solveur z3, et les écarts à la trajectoire suivent un processus d'Ornstein-Uhlenbeck.</p><span class=out>→ scénarios + poses caméra</span></li><li><h3>Rendre</h3><p>X-Plane 12 rend chaque image de l'approche, avec la météo pilotée par un plugin Python. Les fautes capteur sont ensuite appliquées aux images.</p><span class=out>→ images saines et dégradées</span></li><li><h3>Vérité terrain</h3><p>LARD (ONERA, IRT Saint Exupéry, Airbus) projette la géométrie connue de la piste dans chaque image : on sait exactement où elle est.</p><span class=out>→ boîtes de référence</span></li><li><h3>Évaluer</h3><p>Le détecteur choisi (YOLOv8) prédit la piste. On mesure IoU, AP, F1, précision et rappel par scénario, et les métriques de sûreté des moniteurs ML.</p><span class=out>→ pipeline_report.json</span></li></ol>
+</section>
+
+<section class="wrap sec">
+  <ul class="big">
+    <li><b>22</b><span>profils météo : brouillard, pluie, neige, nuages, en plusieurs intensités</span></li>
+    <li><b>26</b><span>types de fautes capteur, chacune avec sévérité, début et durée</span></li>
+    <li><b>≈ 980</b><span>pistes que le générateur peut tirer</span></li>
+    <li><b>1</b><span>commande pour tout enchaîner (full_evaluate)</span></li>
+  </ul>
+</section>
+
+<section class="wrap sec">
+  <div class="prose">
+    <div>
+      <h2>Ce que j'en retiens</h2>
+      <ul class="stack"><li>Python</li><li>TAF · z3</li><li>X-Plane 12 · XPPython3</li><li>LARD</li><li>YOLOv8 · PyTorch</li><li>XML</li><li>Jupyter</li></ul>
+    </div>
+    <div>
+      <p>La version officielle de l'outil est hébergée sur le GitLab du LAAS, et un article scientifique est en cours de rédaction.</p>
+      <p>Le dépôt GitHub ci-dessous est ma version de travail, non officielle et plus mise à jour. Il contient le code et la documentation complète.</p>
+      <div class="links"><a class="btn" href="https://github.com/Shishiroro/ProjetLAASMonitoring">Code sur GitHub</a><a class="btn alt" href="https://gitlab.laas.fr/mdario/lardon">Version officielle (GitLab LAAS)</a></div>
+    </div>
+  </div>
+  <nav class="next" aria-label="Suite"><a href="/ilias-ibishev-q7k2/">← Accueil</a><a href="/ilias-ibishev-q7k2/artemis/">Artemis →</a></nav>
+</section>
+</main>
+<footer class="wrap">
+  <span>Ilias Ibishev · Ingénieur IA · La Louvière, Belgique</span>
+  <span><a href="mailto:ibishev.ilias@outlook.com">ibishev.ilias@outlook.com</a> · <a href="https://github.com/Shishiroro">GitHub</a> · <a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
+</footer>
+<script src="/ilias-ibishev-q7k2/assets/approach.js" defer></script>
+</body>
+</html>

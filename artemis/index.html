@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Artemis · Ilias Ibishev</title>
+<link rel="alternate" hreflang="en" href="/ilias-ibishev-q7k2/en/artemis/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="me" href="/ilias-ibishev-q7k2/">Ilias Ibishev</a>
+  <nav aria-label="Pages"><a href="/ilias-ibishev-q7k2/lardon/">LARDON</a><a href="/ilias-ibishev-q7k2/artemis/" aria-current=page>Artemis</a><a href="/ilias-ibishev-q7k2/cv/">CV</a><span class="lang" aria-label="Langue"><span>FR</span><a href="/ilias-ibishev-q7k2/en/artemis/" hreflang="en" lang="en">EN</a></span></nav>
+</header>
+<main>
+<section class="wrap phead">
+  <div>
+    <h1>Artemis : vérifier des demandes de portes coupe-feu dans leurs agréments techniques</h1>
+    <p class="lead" style="margin-top:16px">Pour chaque demande de prix, un fabricant doit vérifier porte par porte ce que ses agréments (PV ATG) l'autorisent à vendre. Artemis fait cette lecture avec l'API Claude ; le spécialiste relit et décide.</p>
+  </div>
+  <ul class="meta">
+    <li><span>Cadre</span><span>Projet indépendant</span></li>
+    <li><span>Pour</span><span>Un fabricant belge de portes en bois</span></li>
+    <li><span>Année</span><span>2026</span></li>
+    <li><span>Équipe</span><span>En binôme : moi pour l'IA, Axel Hoffmann pour le backend</span></li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <figure class="film rise" style="margin:0">
+    <video controls playsinline muted preload="none" poster="/ilias-ibishev-q7k2/artemis/artemis-demo.jpg" width="1280" height="720"><source src="/ilias-ibishev-q7k2/artemis/artemis-demo.mp4" type="video/mp4"></video>
+    <figcaption class="figcap"><span>Démo de 1 min 37, sans son.</span><span>Exemple fictif : chantier, PV et produits inventés.</span></figcaption>
+  </figure>
+</section>
+
+<section class="wrap sec">
+  <h2>Comment ça marche</h2>
+  <ol class="route red"><li><h3>La demande</h3><p>Le commercial colle le mail du client et ajoute ses pièces : cahier des charges, plans, bordereau, photos.</p></li><li><h3>Les PV</h3><p>Il coche les agréments techniques (PV ATG) à comparer. Les PDF sont envoyés au modèle page par page, en images.</p></li><li><h3>Les questions</h3><p>Le modèle lit tout et pose au spécialiste les quelques questions qu'il ne peut pas trancher seul.</p></li><li><h3>Le rapport</h3><p>Un verdict par porte, la page du PV citée, les réserves et les questions au client, en PDF. Puis l'équipement de chaque porte et le bordereau Excel.</p></li></ol>
+</section>
+
+<section class="wrap sec">
+  <ul class="big red">
+    <li><b>62</b><span>portes d'un vrai dossier vérifiées</span></li>
+    <li><b>≈ 10 min</b><span>pour un cahier des charges de 52 pages</span></li>
+    <li><b>43</b><span>versions livrées en 3 semaines</span></li>
+    <li><b>3</b><span>langues : français, anglais, néerlandais</span></li>
+  </ul>
+</section>
+
+<section class="wrap sec">
+  <div class="prose">
+    <div>
+      <h2>Mes choix côté IA</h2>
+      <ul class="stack"><li>Python</li><li>API Claude</li><li>Flask · htmx</li><li>SQLite</li><li>pytest</li><li>GitHub Actions</li></ul>
+    </div>
+    <div>
+      <p>Des sorties structurées : le modèle remplit un schéma JSON fixe, que l'outil transforme en rapport et en PDF.</p>
+      <p>Des citations vérifiées : l'outil recontrôle lui-même chaque page de PV citée avant d'afficher le rapport.</p>
+      <p>Un coût maîtrisé : cache de prompt entre les deux étapes de l'analyse, et coût suivi pour chaque dossier.</p>
+      <p>L'humain garde la décision : le modèle pose ses questions au spécialiste au lieu de deviner, et chaque conclusion renvoie au PV qui la justifie.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2 style="margin-bottom:24px">L'outil</h2>
+  <div class="shots"><figure><img src="/ilias-ibishev-q7k2/artemis/questions.jpg" alt="Les questions posées au spécialiste." width="1600" height="992" loading="lazy"><figcaption>Les questions posées au spécialiste.</figcaption></figure><figure><img src="/ilias-ibishev-q7k2/artemis/rapport.jpg" alt="Le rapport : un verdict par porte." width="1600" height="992" loading="lazy"><figcaption>Le rapport : un verdict par porte.</figcaption></figure><figure><img src="/ilias-ibishev-q7k2/artemis/equipement.jpg" alt="L'équipement de chaque porte." width="1600" height="992" loading="lazy"><figcaption>L'équipement de chaque porte.</figcaption></figure></div>
+  <p class="note">Captures sur l'exemple fictif de la démo. Le code est privé (outil client) ; je peux le présenter en entretien.</p>
+  <nav class="next" aria-label="Suite"><a href="/ilias-ibishev-q7k2/lardon/">← LARDON</a><a href="/ilias-ibishev-q7k2/cv/">CV →</a></nav>
+</section>
+</main>
+<footer class="wrap">
+  <span>Ilias Ibishev · Ingénieur IA · La Louvière, Belgique</span>
+  <span><a href="mailto:ibishev.ilias@outlook.com">ibishev.ilias@outlook.com</a> · <a href="https://github.com/Shishiroro">GitHub</a> · <a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
+</footer>
+</body>
+</html>

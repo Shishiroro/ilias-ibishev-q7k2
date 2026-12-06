@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>LARDON · Ilias Ibishev</title>
+<link rel="alternate" hreflang="fr" href="/ilias-ibishev-q7k2/lardon/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="me" href="/ilias-ibishev-q7k2/en/">Ilias Ibishev</a>
+  <nav aria-label="Pages"><a href="/ilias-ibishev-q7k2/en/lardon/" aria-current=page>LARDON</a><a href="/ilias-ibishev-q7k2/en/artemis/">Artemis</a><a href="/ilias-ibishev-q7k2/en/cv/">Résumé</a><span class="lang" aria-label="Language"><a href="/ilias-ibishev-q7k2/lardon/" hreflang="fr" lang="fr">FR</a><span>EN</span></span></nav>
+</header>
+<main>
+<section class="wrap phead">
+  <div>
+    <h1>LARDON: stress-testing a runway detector with synthetic approaches</h1>
+    <p class="lead" style="margin-top:16px">An aircraft landing by vision must find the runway in its camera image, and know when that detection can no longer be trusted. LARDON builds the approaches that make this testable.</p>
+  </div>
+  <ul class="meta">
+    <li><span>Setting</span><span>Final-year internship</span></li>
+    <li><span>Where</span><span>LAAS-CNRS, Toulouse</span></li>
+    <li><span>Year</span><span>2026</span></li>
+    <li><span>My role</span><span>Pipeline design, end to end</span></li>
+  </ul>
+</section>
+<section class="wrap"><figure class="rise" style="margin:0">
+  <div class="approach" data-auto="0" role="img" aria-label="Illustration: a runway seen from the camera during the approach, with the ground-truth box and the detector's predicted box.">
+    <canvas></canvas>
+    <div class="hud tl">KPDX 10L · <span data-hud="dist"></span></div>
+    <div class="hud tr">Fault : <span data-hud="fault"></span></div>
+    <div class="hud bl"><span class="key"><i></i>ground truth</span><span class="key"><i class="p"></i>prediction</span></div>
+    <div class="hud br"><span data-hud="iou"></span></div>
+  </div>
+  <div class="faults" role="group" aria-label="Choose a sensor fault"></div>
+  <figcaption class="figcap"><span class="legend"><span class="key"><i></i>ground truth</span><span class="key"><i class="p"></i>prediction</span></span><span>Schematic illustration of what LARDON produces and measures, not an X-Plane render.</span><span>Trajectory perturbed by an Ornstein-Uhlenbeck process.</span></figcaption>
+</figure>
+</section>
+
+<section class="wrap sec">
+  <div class="prose">
+    <div><h2>The problem</h2></div>
+    <div>
+      <p>Evaluating a detector and its safety monitors takes a huge number of approaches: varied, controlled, and with the exact runway position in every image. Real flights give neither that volume, nor the degraded conditions you need, nor a reliable ground truth.</p>
+      <p>LARDON generates these approaches on demand. Users describe their scenarios in XML files, run one command, and get images, their ground truth and an evaluation report.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2>The pipeline, in four steps</h2>
+  <ol class="route"><li><h3>Generate</h3><p>The scenario is described as constraints in an XML file: trajectory, weather, rendering, faults. TAF (LAAS-CNRS) samples values with the z3 solver, and deviations from the glide path follow an Ornstein-Uhlenbeck process.</p><span class=out>→ scenarios + camera poses</span></li><li><h3>Render</h3><p>X-Plane 12 renders every frame of the approach, with the weather driven by a Python plugin. Sensor faults are then applied to the images.</p><span class=out>→ clean and degraded images</span></li><li><h3>Ground truth</h3><p>LARD (ONERA, IRT Saint Exupéry, Airbus) projects the runway's known geometry into each image, so we know exactly where it is.</p><span class=out>→ reference boxes</span></li><li><h3>Evaluate</h3><p>The chosen detector (YOLOv8) predicts the runway. We measure IoU, AP, F1, precision and recall per scenario, plus the safety metrics of the ML monitors.</p><span class=out>→ pipeline_report.json</span></li></ol>
+</section>
+
+<section class="wrap sec">
+  <ul class="big">
+    <li><b>22</b><span>weather profiles: fog, rain, snow, clouds, at several intensities</span></li>
+    <li><b>26</b><span>sensor fault types, each with severity, start and duration</span></li>
+    <li><b>≈ 980</b><span>runways the generator can draw from</span></li>
+    <li><b>1</b><span>command to run it all (full_evaluate)</span></li>
+  </ul>
+</section>
+
+<section class="wrap sec">
+  <div class="prose">
+    <div>
+      <h2>What came out of it</h2>
+      <ul class="stack"><li>Python</li><li>TAF · z3</li><li>X-Plane 12 · XPPython3</li><li>LARD</li><li>YOLOv8 · PyTorch</li><li>XML</li><li>Jupyter</li></ul>
+    </div>
+    <div>
+      <p>The official version of the tool is hosted on the LAAS GitLab, and a scientific paper is being written.</p>
+      <p>The GitHub repository below is my working copy, unofficial and no longer updated. It holds the code and the full documentation.</p>
+      <div class="links"><a class="btn" href="https://github.com/Shishiroro/ProjetLAASMonitoring">Code on GitHub</a><a class="btn alt" href="https://gitlab.laas.fr/mdario/lardon">Official version (LAAS GitLab)</a></div>
+    </div>
+  </div>
+  <nav class="next" aria-label="Next"><a href="/ilias-ibishev-q7k2/en/">← Home</a><a href="/ilias-ibishev-q7k2/en/artemis/">Artemis →</a></nav>
+</section>
+</main>
+<footer class="wrap">
+  <span>Ilias Ibishev · AI engineer · La Louvière, Belgium</span>
+  <span><a href="mailto:ibishev.ilias@outlook.com">ibishev.ilias@outlook.com</a> · <a href="https://github.com/Shishiroro">GitHub</a> · <a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
+</footer>
+<script src="/ilias-ibishev-q7k2/assets/approach.js" defer></script>
+</body>
+</html>
