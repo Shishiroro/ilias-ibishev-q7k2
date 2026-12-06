@@ -14,3 +14,13 @@
   });
   box.addEventListener("click", (e) => { if (e.target === box || e.target.closest(".close")) box.close(); });
 })();
+
+// The detection video plays, muted, only while it is on screen.
+(() => {
+  const vids = document.querySelectorAll("video.autoplay");
+  if (!vids.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+  }), { threshold: .4 });
+  vids.forEach((v) => io.observe(v));
+})();
