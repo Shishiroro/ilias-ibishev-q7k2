@@ -30,7 +30,7 @@
     <li><span>Mon rôle</span><span>Conception et développement de l'outil</span></li>
   </ul>
 </section>
-<section class="wrap"><figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/approche.jpg" alt="Trois images d'approche, puis les mêmes avec la piste encadrée." width="1628" height="968" loading="lazy"><figcaption>Trois instants d'une même approche sur Orly (LFPO 24), sans météo injectée. En haut, les images rendues ; en bas, la vérité terrain tracée par LARD, qui suit la piste de quelques pixels jusqu'à la finale.</figcaption></figure></section>
+<section class="wrap"><figure class="fig  rise"><a class="zoom" href="/ilias-ibishev-q7k2/lardon/approche.jpg"><img src="/ilias-ibishev-q7k2/lardon/approche.jpg" alt="Trois images d'approche, puis les mêmes avec la piste encadrée." width="1628" height="968" loading="lazy"></a><figcaption>Trois instants d'une même approche sur Orly (LFPO 24), sans météo injectée. En haut, les images rendues ; en bas, la vérité terrain tracée par LARD, qui suit la piste de quelques pixels jusqu'à la finale.</figcaption></figure></section>
 
 <section class="wrap sec">
   <ul class="big">
@@ -44,7 +44,7 @@
 <section class="wrap sec">
   <h2>Le pipeline, en quatre étapes</h2>
   <ol class="route"><li><h3>Générer</h3><p>Le scénario est décrit par contraintes dans un XML. TAF (LAAS-CNRS) en tire des valeurs avec le solveur z3, puis le modèle de trajectoire calcule la position de la caméra à chaque image.</p><span class=out>→ scénarios + poses caméra</span></li><li><h3>Rendre</h3><p>X-Plane 12, piloté sans intervention, rend chaque image ; la météo passe par son interface officielle. Les fautes capteur sont appliquées ensuite.</p><span class=out>→ images saines et dégradées</span></li><li><h3>Vérité terrain</h3><p>LARD (ONERA, IRT Saint Exupéry, Airbus) projette la géométrie connue de la piste dans chaque image.</p><span class=out>→ boîtes de référence</span></li><li><h3>Évaluer</h3><p>Le détecteur prédit la piste ; on mesure IoU, AP, F1, précision et rappel, et les métriques de sûreté des moniteurs.</p><span class=out>→ pipeline_report.json</span></li></ol>
-  <figure class="fig wide rise"><img src="/ilias-ibishev-q7k2/lardon/architecture.png" alt="Schéma d'architecture : générateur TAF, X-Plane 12, module de corruption et LARD." width="1259" height="413" loading="lazy"><figcaption>Architecture de LARDON, de la description du scénario aux jeux de données produits.</figcaption></figure>
+  <figure class="fig wide rise"><a class="zoom" href="/ilias-ibishev-q7k2/lardon/architecture.png"><img src="/ilias-ibishev-q7k2/lardon/architecture.png" alt="Schéma d'architecture : générateur TAF, X-Plane 12, module de corruption et LARD." width="1259" height="413" loading="lazy"></a><figcaption>Architecture de LARDON, de la description du scénario aux jeux de données produits.</figcaption></figure>
 </section>
 
 <section class="wrap sec">
@@ -54,7 +54,7 @@
       <p class="muted" style="margin-top:14px">L'avion suit un plan de descente de 3° vers la piste. Les écarts autour de ce plan suivent un processus d'Ornstein-Uhlenbeck, ramené progressivement vers l'axe en finale. Après calibration, les déviations ont baissé de 47 à 62 %, dans les tolérances d'une approche ILS de catégorie I.</p>
       <p class="muted" style="margin-top:12px">Une même graine produit exactement la même trajectoire, quelle que soit la cadence d'images : on peut comparer une approche saine et sa version dégradée image par image.</p>
     </div>
-    <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/trajectoire.png" alt="Graphiques de déviation latérale et d'altitude le long de l'approche." width="983" height="705" loading="lazy"><figcaption>Une trajectoire générée, vue de dessus et de profil.</figcaption></figure>
+    <figure class="fig  rise"><a class="zoom" href="/ilias-ibishev-q7k2/lardon/trajectoire.png"><img src="/ilias-ibishev-q7k2/lardon/trajectoire.png" alt="Graphiques de déviation latérale et d'altitude le long de l'approche." width="983" height="705" loading="lazy"></a><figcaption>Une trajectoire générée, vue de dessus et de profil.</figcaption></figure>
   </div>
 </section>
 
@@ -62,8 +62,8 @@
   <h2 style="margin-bottom:12px">Des conditions adverses, à la demande</h2>
   <p class="lead" style="margin-bottom:28px">La météo modifie la scène dans le simulateur ; les fautes capteur dégradent l'image après capture. Les 26 fautes couvrent cinq familles : bruits du capteur, défauts optiques, défauts d'exposition, artefacts numériques et dégradations de l'environnement. Une partie reprend le banc de robustesse de référence de Hendrycks et Dietterich.</p>
   <div class="pair">
-    <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/meteo.jpg" alt="Quatre vues d'approche par temps clair, brouillard, pluie et crépuscule." width="950" height="1122" loading="lazy"><figcaption>Météo injectée : référence, brouillard, brouillard et pluie, stratus au crépuscule.</figcaption></figure>
-    <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/fautes.jpg" alt="Grille d'images dégradées : bruit, flou, vignettage, surexposition, gouttes, halo…" width="881" height="1412" loading="lazy"><figcaption>Douze des vingt-six fautes capteur, sur la même image.</figcaption></figure>
+    <figure class="fig  rise"><a class="zoom" href="/ilias-ibishev-q7k2/lardon/meteo.jpg"><img src="/ilias-ibishev-q7k2/lardon/meteo.jpg" alt="Quatre vues d'approche par temps clair, brouillard, pluie et crépuscule." width="950" height="1122" loading="lazy"></a><figcaption>Météo injectée : référence, brouillard, brouillard et pluie, stratus au crépuscule.</figcaption></figure>
+    <figure class="fig  rise"><a class="zoom" href="/ilias-ibishev-q7k2/lardon/fautes.jpg"><img src="/ilias-ibishev-q7k2/lardon/fautes.jpg" alt="Grille d'images dégradées : bruit, flou, vignettage, surexposition, gouttes, halo…" width="881" height="1412" loading="lazy"></a><figcaption>Douze des vingt-six fautes capteur, sur la même image.</figcaption></figure>
   </div>
 </section>
 
@@ -75,16 +75,12 @@
       <p class="muted" style="margin-top:12px">Un moniteur décide, image par image, d'accepter ou de rejeter la prédiction. Croisé avec l'erreur réelle du modèle, connue grâce à la vérité terrain, cela donne trois métriques de sûreté : gain de sûreté, risque résiduel et coût de disponibilité. La chaîne est en place ; la comparaison des moniteurs de la littérature reste à mener.</p>
     </div>
     <div class="stackfig">
-      <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/entrainement.png" alt="Courbes de mAP, précision et rappel qui montent puis se stabilisent." width="1133" height="651" loading="lazy"><figcaption>Métriques de validation au fil des 50 époques d'entraînement.</figcaption></figure>
-      <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/moniteur.png" alt="Matrice : nominal, gain de sûreté, risque résiduel, coût de disponibilité." width="867" height="538" loading="lazy"><figcaption>Les quatre situations entre l'erreur du modèle et la décision du moniteur.</figcaption></figure>
+      <figure class="fig  rise"><a class="zoom" href="/ilias-ibishev-q7k2/lardon/entrainement.png"><img src="/ilias-ibishev-q7k2/lardon/entrainement.png" alt="Courbes de mAP, précision et rappel qui montent puis se stabilisent." width="1133" height="651" loading="lazy"></a><figcaption>Métriques de validation au fil des 50 époques d'entraînement.</figcaption></figure>
+      <figure class="fig  rise"><a class="zoom" href="/ilias-ibishev-q7k2/lardon/moniteur.png"><img src="/ilias-ibishev-q7k2/lardon/moniteur.png" alt="Matrice : nominal, gain de sûreté, risque résiduel, coût de disponibilité." width="867" height="538" loading="lazy"></a><figcaption>Les quatre situations entre l'erreur du modèle et la décision du moniteur.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="wrap sec">
-  <h2 style="margin-bottom:24px">Ce que j'en retiens</h2>
-  <div class="lessons"><div><h3>Le réalisme n'est pas du bruit</h3><p>Des trajectoires d'amplitude correcte restaient invraisemblables. Il a fallu limiter la vitesse de variation, coupler le roulis à la dérive latérale et séparer les temps de corrélation. Aucun de ces défauts n'apparaissait dans les statistiques : seule l'inspection visuelle les révélait.</p></div><div><h3>Une vérité terrain exacte est un problème en soi</h3><p>Une étiquette fausse invalide sans bruit toute mesure en aval. Deux erreurs systématiques ont été trouvées puis corrigées, dont l'une dans LARD, avec son équipe de développement.</p></div><div><h3>L'effort est dans les interfaces non documentées</h3><p>Le comportement réel de l'interface météo de X-Plane a dû être reconstitué par expérimentation. C'est ce travail invisible qui a le plus pesé sur le calendrier.</p></div></div>
-</section>
 
 <section class="wrap sec">
   <div class="prose">
@@ -101,6 +97,8 @@
   <nav class="next" aria-label="Suite"><a href="/ilias-ibishev-q7k2/">← Accueil</a><a href="/ilias-ibishev-q7k2/artemis/">Artemis →</a></nav>
 </section>
 </main>
+<dialog class="lightbox" id="lightbox" aria-label="Image agrandie"><button type="button" class="close" aria-label="Fermer">×</button><img alt=""></dialog>
+<script src="/ilias-ibishev-q7k2/assets/zoom.js" defer></script>
 <footer class="wrap">
   <span>Ilias Ibishev · Ingénieur IA · La Louvière, Belgique</span>
   <span><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a> · <a href="https://github.com/Shishiroro">GitHub</a> · <a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>

@@ -30,7 +30,7 @@
     <li><span>My role</span><span>Design and development of the tool</span></li>
   </ul>
 </section>
-<section class="wrap"><figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/approche.jpg" alt="Three approach frames, then the same frames with the runway outlined." width="1628" height="968" loading="lazy"><figcaption>Three moments of one approach to Orly (LFPO 24), no weather injected. Top: rendered frames; bottom: the ground truth drawn by LARD, following the runway from a few pixels to the final approach.</figcaption></figure></section>
+<section class="wrap"><figure class="fig  rise"><a class="zoom" href="/ilias-ibishev-q7k2/lardon/approche.jpg"><img src="/ilias-ibishev-q7k2/lardon/approche.jpg" alt="Three approach frames, then the same frames with the runway outlined." width="1628" height="968" loading="lazy"></a><figcaption>Three moments of one approach to Orly (LFPO 24), no weather injected. Top: rendered frames; bottom: the ground truth drawn by LARD, following the runway from a few pixels to the final approach.</figcaption></figure></section>
 
 <section class="wrap sec">
   <ul class="big">
@@ -44,7 +44,7 @@
 <section class="wrap sec">
   <h2>The pipeline, in four steps</h2>
   <ol class="route"><li><h3>Generate</h3><p>The scenario is described as constraints in an XML file. TAF (LAAS-CNRS) samples values with the z3 solver, then the trajectory model computes the camera position for every frame.</p><span class=out>→ scenarios + camera poses</span></li><li><h3>Render</h3><p>X-Plane 12, driven without any intervention, renders every frame; weather goes through its official interface. Sensor faults are applied afterwards.</p><span class=out>→ clean and degraded images</span></li><li><h3>Ground truth</h3><p>LARD (ONERA, IRT Saint Exupéry, Airbus) projects the runway's known geometry into every frame.</p><span class=out>→ reference boxes</span></li><li><h3>Evaluate</h3><p>The detector predicts the runway; we measure IoU, AP, F1, precision and recall, and the monitors' safety metrics.</p><span class=out>→ pipeline_report.json</span></li></ol>
-  <figure class="fig wide rise"><img src="/ilias-ibishev-q7k2/lardon/architecture.png" alt="Architecture diagram: TAF generator, X-Plane 12, corruption module and LARD." width="1259" height="413" loading="lazy"><figcaption>LARDON's architecture, from the scenario description to the datasets produced.</figcaption></figure>
+  <figure class="fig wide rise"><a class="zoom" href="/ilias-ibishev-q7k2/lardon/architecture.png"><img src="/ilias-ibishev-q7k2/lardon/architecture.png" alt="Architecture diagram: TAF generator, X-Plane 12, corruption module and LARD." width="1259" height="413" loading="lazy"></a><figcaption>LARDON's architecture, from the scenario description to the datasets produced.</figcaption></figure>
 </section>
 
 <section class="wrap sec">
@@ -54,7 +54,7 @@
       <p class="muted" style="margin-top:14px">The aircraft follows a 3° glide path to the runway. Deviations around that path follow an Ornstein-Uhlenbeck process, gradually pulled back to the centreline on final. After calibration, deviations dropped by 47 to 62%, within the tolerances of a Category I ILS approach.</p>
       <p class="muted" style="margin-top:12px">The same seed produces exactly the same trajectory, whatever the frame rate: a clean approach and its degraded version can be compared frame by frame.</p>
     </div>
-    <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/trajectoire.png" alt="Charts of lateral deviation and altitude along the approach." width="983" height="705" loading="lazy"><figcaption>A generated trajectory, seen from above and in profile.</figcaption></figure>
+    <figure class="fig  rise"><a class="zoom" href="/ilias-ibishev-q7k2/lardon/trajectoire.png"><img src="/ilias-ibishev-q7k2/lardon/trajectoire.png" alt="Charts of lateral deviation and altitude along the approach." width="983" height="705" loading="lazy"></a><figcaption>A generated trajectory, seen from above and in profile.</figcaption></figure>
   </div>
 </section>
 
@@ -62,8 +62,8 @@
   <h2 style="margin-bottom:12px">Adverse conditions, on demand</h2>
   <p class="lead" style="margin-bottom:28px">Weather changes the scene inside the simulator; sensor faults degrade the image after capture. The 26 faults cover five families: sensor noise, optical defects, exposure defects, digital artefacts and environmental degradation. Part of them follow Hendrycks and Dietterich's reference robustness benchmark.</p>
   <div class="pair">
-    <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/meteo.jpg" alt="Four approach views in clear weather, fog, rain and dusk." width="950" height="1122" loading="lazy"><figcaption>Injected weather: reference, fog, fog and rain, stratus at dusk.</figcaption></figure>
-    <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/fautes.jpg" alt="Grid of degraded frames: noise, blur, vignetting, overexposure, drops, glare…" width="881" height="1412" loading="lazy"><figcaption>Twelve of the twenty-six sensor faults, on the same frame.</figcaption></figure>
+    <figure class="fig  rise"><a class="zoom" href="/ilias-ibishev-q7k2/lardon/meteo.jpg"><img src="/ilias-ibishev-q7k2/lardon/meteo.jpg" alt="Four approach views in clear weather, fog, rain and dusk." width="950" height="1122" loading="lazy"></a><figcaption>Injected weather: reference, fog, fog and rain, stratus at dusk.</figcaption></figure>
+    <figure class="fig  rise"><a class="zoom" href="/ilias-ibishev-q7k2/lardon/fautes.jpg"><img src="/ilias-ibishev-q7k2/lardon/fautes.jpg" alt="Grid of degraded frames: noise, blur, vignetting, overexposure, drops, glare…" width="881" height="1412" loading="lazy"></a><figcaption>Twelve of the twenty-six sensor faults, on the same frame.</figcaption></figure>
   </div>
 </section>
 
@@ -75,16 +75,12 @@
       <p class="muted" style="margin-top:12px">A monitor decides, frame by frame, whether to accept or reject the prediction. Crossed with the model's actual error, known from the ground truth, this gives three safety metrics: safety gain, residual hazard and availability cost. The chain is in place; comparing the monitors from the literature remains to be done.</p>
     </div>
     <div class="stackfig">
-      <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/entrainement.png" alt="mAP, precision and recall curves rising then levelling off." width="1133" height="651" loading="lazy"><figcaption>Validation metrics over the 50 training epochs.</figcaption></figure>
-      <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/moniteur.png" alt="Matrix: nominal, safety gain, residual hazard, availability cost." width="867" height="538" loading="lazy"><figcaption>The four cases between the model's error and the monitor's decision.</figcaption></figure>
+      <figure class="fig  rise"><a class="zoom" href="/ilias-ibishev-q7k2/lardon/entrainement.png"><img src="/ilias-ibishev-q7k2/lardon/entrainement.png" alt="mAP, precision and recall curves rising then levelling off." width="1133" height="651" loading="lazy"></a><figcaption>Validation metrics over the 50 training epochs.</figcaption></figure>
+      <figure class="fig  rise"><a class="zoom" href="/ilias-ibishev-q7k2/lardon/moniteur.png"><img src="/ilias-ibishev-q7k2/lardon/moniteur.png" alt="Matrix: nominal, safety gain, residual hazard, availability cost." width="867" height="538" loading="lazy"></a><figcaption>The four cases between the model's error and the monitor's decision.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="wrap sec">
-  <h2 style="margin-bottom:24px">What I took from it</h2>
-  <div class="lessons"><div><h3>Realism is not noise</h3><p>Trajectories with the right amplitude still looked implausible. It took a rate limiter, roll coupled to lateral drift and separate correlation times. None of these flaws showed in the statistics: only visual inspection revealed them.</p></div><div><h3>An exact ground truth is a problem in itself</h3><p>A wrong label silently invalidates every measurement downstream. Two systematic errors were found and fixed, one of them in LARD, together with its development team.</p></div><div><h3>The effort lies in undocumented interfaces</h3><p>The real behaviour of X-Plane's weather interface had to be worked out by experiment. That invisible work weighed most on the schedule.</p></div></div>
-</section>
 
 <section class="wrap sec">
   <div class="prose">
@@ -101,6 +97,8 @@
   <nav class="next" aria-label="Next"><a href="/ilias-ibishev-q7k2/en/">← Home</a><a href="/ilias-ibishev-q7k2/en/artemis/">Artemis →</a></nav>
 </section>
 </main>
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged image"><button type="button" class="close" aria-label="Close">×</button><img alt=""></dialog>
+<script src="/ilias-ibishev-q7k2/assets/zoom.js" defer></script>
 <footer class="wrap">
   <span>Ilias Ibishev · AI engineer · La Louvière, Belgium</span>
   <span><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a> · <a href="https://github.com/Shishiroro">GitHub</a> · <a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
