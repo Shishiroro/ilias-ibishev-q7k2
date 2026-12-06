@@ -170,7 +170,7 @@ footer a{color:var(--ink)}
 .lessons p{color:var(--muted);margin-top:8px;font-size:.98rem}
 @media (max-width:760px){.pair,.lessons{grid-template-columns:minmax(0,1fr)}}
 
-.big-btn{min-height:72px;width:100%;justify-content:center;padding:0 28px;font-size:clamp(1.25rem,2vw,1.5rem);background:var(--blue);color:light-dark(#fff,#0f1217);margin-top:auto;border-radius:6px}
+.big-btn{min-height:104px;width:100%;justify-content:center;padding:0 32px;font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.01em;background:var(--blue);color:light-dark(#fff,#0f1217);margin-top:auto;border-radius:6px}
 .big-btn.red{background:var(--red)}
 .plate{height:100%}
 
