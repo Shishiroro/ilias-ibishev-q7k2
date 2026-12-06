@@ -157,3 +157,15 @@ footer a{color:var(--ink)}
     @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
   }
 }
+
+/* figures from the thesis */
+.fig{margin:0}
+.fig img{width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:#fff}
+.fig figcaption{font-size:.92rem;color:var(--muted);margin-top:10px;max-width:80ch}
+.fig.wide{margin-top:36px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);align-items:start}
+.stackfig{display:flex;flex-direction:column;gap:28px}
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.lessons div{border-top:3px solid var(--blue);padding-top:14px}
+.lessons p{color:var(--muted);margin-top:8px;font-size:.98rem}
+@media (max-width:760px){.pair,.lessons{grid-template-columns:minmax(0,1fr)}}

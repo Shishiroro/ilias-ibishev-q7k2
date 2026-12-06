@@ -19,62 +19,82 @@
 <main>
 <section class="wrap phead">
   <div>
-    <h1>LARDON : éprouver un détecteur de piste avec des approches synthétiques</h1>
-    <p class="lead" style="margin-top:16px">Un avion qui atterrit par vision doit retrouver la piste dans l'image de sa caméra, et savoir quand cette détection n'est plus fiable. LARDON fabrique les approches qui permettent de le vérifier.</p>
+    <h1>LARDON : des approches d'atterrissage synthétiques pour éprouver un détecteur de piste</h1>
+    <p class="lead" style="margin-top:16px">Un modèle qui détecte la piste depuis la caméra d'un avion doit être éprouvé sur de grandes quantités d'approches variées. Les vols réels sont coûteux, dangereux et peu reproductibles : LARDON les génère en simulation, avec la position exacte de la piste sur chaque image.</p>
   </div>
   <ul class="meta">
-    <li><span>Cadre</span><span>Stage de fin d'études</span></li>
-    <li><span>Lieu</span><span>LAAS-CNRS, Toulouse</span></li>
-    <li><span>Année</span><span>2026</span></li>
-    <li><span>Mon rôle</span><span>Conception du pipeline, de bout en bout</span></li>
+    <li><span>Cadre</span><span>Travail de fin d'études</span></li>
+    <li><span>Lieu</span><span>LAAS-CNRS, équipe TRUST, Toulouse</span></li>
+    <li><span>Année</span><span>2025 – 2026</span></li>
+    <li><span>Encadrement</span><span>Jérémie Guiochet, Mathieu Dario</span></li>
+    <li><span>Mon rôle</span><span>Conception et développement de l'outil</span></li>
   </ul>
 </section>
-<section class="wrap"><figure class="rise" style="margin:0">
-  <div class="approach" data-auto="0" role="img" aria-label="Illustration : une piste vue de la caméra pendant l'approche, avec la boîte de vérité terrain et la boîte prédite par le détecteur.">
-    <canvas></canvas>
-    <div class="hud tl">KPDX 10L · <span data-hud="dist"></span></div>
-    <div class="hud tr">Faute : <span data-hud="fault"></span></div>
-    <div class="hud bl"><span class="key"><i></i>vérité terrain</span><span class="key"><i class="p"></i>prédiction</span></div>
-    <div class="hud br"><span data-hud="iou"></span></div>
-  </div>
-  <div class="faults" role="group" aria-label="Choisir une faute capteur"></div>
-  <figcaption class="figcap"><span class="legend"><span class="key"><i></i>vérité terrain</span><span class="key"><i class="p"></i>prédiction</span></span><span>Illustration schématique de ce que LARDON produit et mesure, pas un rendu X-Plane.</span><span>Trajectoire perturbée par un processus d'Ornstein-Uhlenbeck.</span></figcaption>
-</figure>
-</section>
+<section class="wrap"><figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/approche.jpg" alt="Trois images d'approche, puis les mêmes avec la piste encadrée." width="1628" height="968" loading="lazy"><figcaption>Trois instants d'une même approche sur Orly (LFPO 24), sans météo injectée. En haut, les images rendues ; en bas, la vérité terrain tracée par LARD, qui suit la piste de quelques pixels jusqu'à la finale.</figcaption></figure></section>
 
 <section class="wrap sec">
-  <div class="prose">
-    <div><h2>Le problème</h2></div>
-    <div>
-      <p>Pour évaluer un détecteur et ses moniteurs de sûreté, il faut énormément d'approches : variées, contrôlées, et pour chaque image la position exacte de la piste. En vol réel, on n'obtient ni ce volume, ni les conditions dégradées voulues, ni une vérité terrain fiable.</p>
-      <p>LARDON génère ces approches à la demande. L'utilisateur décrit ses scénarios dans des fichiers XML, lance une commande, et récupère des images, leur vérité terrain et un rapport d'évaluation.</p>
-    </div>
-  </div>
+  <ul class="big">
+    <li><b>980</b><span>pistes accessibles, sur 259 aéroports</span></li>
+    <li><b>22</b><span>profils météo prédéfinis</span></li>
+    <li><b>26</b><span>types de fautes capteur</span></li>
+    <li><b>≈ 0,1 s</b><span>par image, soit ≈ 40 s pour une approche de 270 à 405 images</span></li>
+  </ul>
 </section>
 
 <section class="wrap sec">
   <h2>Le pipeline, en quatre étapes</h2>
-  <ol class="route"><li><h3>Générer</h3><p>Le scénario est décrit par contraintes dans un XML : trajectoire, météo, rendu, fautes. TAF (LAAS-CNRS) en tire des valeurs avec le solveur z3, et les écarts à la trajectoire suivent un processus d'Ornstein-Uhlenbeck.</p><span class=out>→ scénarios + poses caméra</span></li><li><h3>Rendre</h3><p>X-Plane 12 rend chaque image de l'approche, avec la météo pilotée par un plugin Python. Les fautes capteur sont ensuite appliquées aux images.</p><span class=out>→ images saines et dégradées</span></li><li><h3>Vérité terrain</h3><p>LARD (ONERA, IRT Saint Exupéry, Airbus) projette la géométrie connue de la piste dans chaque image : on sait exactement où elle est.</p><span class=out>→ boîtes de référence</span></li><li><h3>Évaluer</h3><p>Le détecteur choisi (YOLOv8) prédit la piste. On mesure IoU, AP, F1, précision et rappel par scénario, et les métriques de sûreté des moniteurs ML.</p><span class=out>→ pipeline_report.json</span></li></ol>
-</section>
-
-<section class="wrap sec">
-  <ul class="big">
-    <li><b>22</b><span>profils météo : brouillard, pluie, neige, nuages, en plusieurs intensités</span></li>
-    <li><b>26</b><span>types de fautes capteur, chacune avec sévérité, début et durée</span></li>
-    <li><b>≈ 980</b><span>pistes que le générateur peut tirer</span></li>
-    <li><b>1</b><span>commande pour tout enchaîner (full_evaluate)</span></li>
-  </ul>
+  <ol class="route"><li><h3>Générer</h3><p>Le scénario est décrit par contraintes dans un XML. TAF (LAAS-CNRS) en tire des valeurs avec le solveur z3, puis le modèle de trajectoire calcule la position de la caméra à chaque image.</p><span class=out>→ scénarios + poses caméra</span></li><li><h3>Rendre</h3><p>X-Plane 12, piloté sans intervention, rend chaque image ; la météo passe par son interface officielle. Les fautes capteur sont appliquées ensuite.</p><span class=out>→ images saines et dégradées</span></li><li><h3>Vérité terrain</h3><p>LARD (ONERA, IRT Saint Exupéry, Airbus) projette la géométrie connue de la piste dans chaque image.</p><span class=out>→ boîtes de référence</span></li><li><h3>Évaluer</h3><p>Le détecteur prédit la piste ; on mesure IoU, AP, F1, précision et rappel, et les métriques de sûreté des moniteurs.</p><span class=out>→ pipeline_report.json</span></li></ol>
+  <figure class="fig wide rise"><img src="/ilias-ibishev-q7k2/lardon/architecture.png" alt="Schéma d'architecture : générateur TAF, X-Plane 12, module de corruption et LARD." width="1259" height="413" loading="lazy"><figcaption>Architecture de LARDON, de la description du scénario aux jeux de données produits.</figcaption></figure>
 </section>
 
 <section class="wrap sec">
   <div class="prose">
     <div>
-      <h2>Ce que j'en retiens</h2>
-      <ul class="stack"><li>Python</li><li>TAF · z3</li><li>X-Plane 12 · XPPython3</li><li>LARD</li><li>YOLOv8 · PyTorch</li><li>XML</li><li>Jupyter</li></ul>
+      <h2>Des trajectoires crédibles, et reproductibles</h2>
+      <p class="muted" style="margin-top:14px">L'avion suit un plan de descente de 3° vers la piste. Les écarts autour de ce plan suivent un processus d'Ornstein-Uhlenbeck, ramené progressivement vers l'axe en finale. Après calibration, les déviations ont baissé de 47 à 62 %, dans les tolérances d'une approche ILS de catégorie I.</p>
+      <p class="muted" style="margin-top:12px">Une même graine produit exactement la même trajectoire, quelle que soit la cadence d'images : on peut comparer une approche saine et sa version dégradée image par image.</p>
+    </div>
+    <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/trajectoire.png" alt="Graphiques de déviation latérale et d'altitude le long de l'approche." width="983" height="705" loading="lazy"><figcaption>Une trajectoire générée, vue de dessus et de profil.</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2 style="margin-bottom:12px">Des conditions adverses, à la demande</h2>
+  <p class="lead" style="margin-bottom:28px">La météo modifie la scène dans le simulateur ; les fautes capteur dégradent l'image après capture. Les 26 fautes couvrent cinq familles : bruits du capteur, défauts optiques, défauts d'exposition, artefacts numériques et dégradations de l'environnement. Une partie reprend le banc de robustesse de référence de Hendrycks et Dietterich.</p>
+  <div class="pair">
+    <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/meteo.jpg" alt="Quatre vues d'approche par temps clair, brouillard, pluie et crépuscule." width="950" height="1122" loading="lazy"><figcaption>Météo injectée : référence, brouillard, brouillard et pluie, stratus au crépuscule.</figcaption></figure>
+    <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/fautes.jpg" alt="Grille d'images dégradées : bruit, flou, vignettage, surexposition, gouttes, halo…" width="881" height="1412" loading="lazy"><figcaption>Douze des vingt-six fautes capteur, sur la même image.</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="prose">
+    <div>
+      <h2>Le cas d'étude : un détecteur et ses moniteurs</h2>
+      <p class="muted" style="margin-top:14px">Pour exercer la chaîne d'évaluation sur un vrai système, j'ai entraîné un détecteur YOLOv8n sur le jeu LARD : 3 millions de paramètres, 1 ms par image. Sur les 3 999 images de validation, il atteint une mAP@0,5 de 0,908, une précision de 0,864 et un rappel de 0,851.</p>
+      <p class="muted" style="margin-top:12px">Un moniteur décide, image par image, d'accepter ou de rejeter la prédiction. Croisé avec l'erreur réelle du modèle, connue grâce à la vérité terrain, cela donne trois métriques de sûreté : gain de sûreté, risque résiduel et coût de disponibilité. La chaîne est en place ; la comparaison des moniteurs de la littérature reste à mener.</p>
+    </div>
+    <div class="stackfig">
+      <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/entrainement.png" alt="Courbes de mAP, précision et rappel qui montent puis se stabilisent." width="1133" height="651" loading="lazy"><figcaption>Métriques de validation au fil des 50 époques d'entraînement.</figcaption></figure>
+      <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/moniteur.png" alt="Matrice : nominal, gain de sûreté, risque résiduel, coût de disponibilité." width="867" height="538" loading="lazy"><figcaption>Les quatre situations entre l'erreur du modèle et la décision du moniteur.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2 style="margin-bottom:24px">Ce que j'en retiens</h2>
+  <div class="lessons"><div><h3>Le réalisme n'est pas du bruit</h3><p>Des trajectoires d'amplitude correcte restaient invraisemblables. Il a fallu limiter la vitesse de variation, coupler le roulis à la dérive latérale et séparer les temps de corrélation. Aucun de ces défauts n'apparaissait dans les statistiques : seule l'inspection visuelle les révélait.</p></div><div><h3>Une vérité terrain exacte est un problème en soi</h3><p>Une étiquette fausse invalide sans bruit toute mesure en aval. Deux erreurs systématiques ont été trouvées puis corrigées, dont l'une dans LARD, avec son équipe de développement.</p></div><div><h3>L'effort est dans les interfaces non documentées</h3><p>Le comportement réel de l'interface météo de X-Plane a dû être reconstitué par expérimentation. C'est ce travail invisible qui a le plus pesé sur le calendrier.</p></div></div>
+</section>
+
+<section class="wrap sec">
+  <div class="prose">
+    <div>
+      <h2>Code et diffusion</h2>
+      <ul class="stack"><li>Python</li><li>TAF · z3</li><li>X-Plane 12 · XPPython3</li><li>LARD</li><li>YOLOv8 · PyTorch</li><li>Albumentations</li><li>Jupyter</li></ul>
     </div>
     <div>
-      <p>La version officielle de l'outil est hébergée sur le GitLab du LAAS, et un article scientifique est en cours de rédaction.</p>
-      <p>Le dépôt GitHub ci-dessous est ma version de travail, non officielle et plus mise à jour. Il contient le code et la documentation complète.</p>
+      <p>L'outil est documenté et diffusé en accès libre ; sa version officielle est hébergée sur le GitLab du LAAS, et un article scientifique est en cours de rédaction.</p>
+      <p>Le dépôt GitHub est ma version de travail, non officielle et plus mise à jour.</p>
       <div class="links"><a class="btn" href="https://github.com/Shishiroro/ProjetLAASMonitoring">Code sur GitHub</a><a class="btn alt" href="https://gitlab.laas.fr/mdario/lardon">Version officielle (GitLab LAAS)</a></div>
     </div>
   </div>
@@ -85,6 +105,5 @@
   <span>Ilias Ibishev · Ingénieur IA · La Louvière, Belgique</span>
   <span><a href="mailto:ibishev.ilias@outlook.com">ibishev.ilias@outlook.com</a> · <a href="https://github.com/Shishiroro">GitHub</a> · <a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
 </footer>
-<script src="/ilias-ibishev-q7k2/assets/approach.js" defer></script>
 </body>
 </html>

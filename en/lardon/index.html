@@ -19,62 +19,82 @@
 <main>
 <section class="wrap phead">
   <div>
-    <h1>LARDON: stress-testing a runway detector with synthetic approaches</h1>
-    <p class="lead" style="margin-top:16px">An aircraft landing by vision must find the runway in its camera image, and know when that detection can no longer be trusted. LARDON builds the approaches that make this testable.</p>
+    <h1>LARDON: synthetic landing approaches to stress-test a runway detector</h1>
+    <p class="lead" style="margin-top:16px">A model that detects the runway from an aircraft's camera must be tested on large numbers of varied approaches. Real flights are costly, dangerous and hard to reproduce: LARDON generates them in simulation, with the exact runway position in every frame.</p>
   </div>
   <ul class="meta">
-    <li><span>Setting</span><span>Final-year internship</span></li>
-    <li><span>Where</span><span>LAAS-CNRS, Toulouse</span></li>
-    <li><span>Year</span><span>2026</span></li>
-    <li><span>My role</span><span>Pipeline design, end to end</span></li>
+    <li><span>Setting</span><span>Master's thesis</span></li>
+    <li><span>Where</span><span>LAAS-CNRS, TRUST team, Toulouse</span></li>
+    <li><span>Year</span><span>2025 – 2026</span></li>
+    <li><span>Supervision</span><span>Jérémie Guiochet, Mathieu Dario</span></li>
+    <li><span>My role</span><span>Design and development of the tool</span></li>
   </ul>
 </section>
-<section class="wrap"><figure class="rise" style="margin:0">
-  <div class="approach" data-auto="0" role="img" aria-label="Illustration: a runway seen from the camera during the approach, with the ground-truth box and the detector's predicted box.">
-    <canvas></canvas>
-    <div class="hud tl">KPDX 10L · <span data-hud="dist"></span></div>
-    <div class="hud tr">Fault : <span data-hud="fault"></span></div>
-    <div class="hud bl"><span class="key"><i></i>ground truth</span><span class="key"><i class="p"></i>prediction</span></div>
-    <div class="hud br"><span data-hud="iou"></span></div>
-  </div>
-  <div class="faults" role="group" aria-label="Choose a sensor fault"></div>
-  <figcaption class="figcap"><span class="legend"><span class="key"><i></i>ground truth</span><span class="key"><i class="p"></i>prediction</span></span><span>Schematic illustration of what LARDON produces and measures, not an X-Plane render.</span><span>Trajectory perturbed by an Ornstein-Uhlenbeck process.</span></figcaption>
-</figure>
-</section>
+<section class="wrap"><figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/approche.jpg" alt="Three approach frames, then the same frames with the runway outlined." width="1628" height="968" loading="lazy"><figcaption>Three moments of one approach to Orly (LFPO 24), no weather injected. Top: rendered frames; bottom: the ground truth drawn by LARD, following the runway from a few pixels to the final approach.</figcaption></figure></section>
 
 <section class="wrap sec">
-  <div class="prose">
-    <div><h2>The problem</h2></div>
-    <div>
-      <p>Evaluating a detector and its safety monitors takes a huge number of approaches: varied, controlled, and with the exact runway position in every image. Real flights give neither that volume, nor the degraded conditions you need, nor a reliable ground truth.</p>
-      <p>LARDON generates these approaches on demand. Users describe their scenarios in XML files, run one command, and get images, their ground truth and an evaluation report.</p>
-    </div>
-  </div>
+  <ul class="big">
+    <li><b>980</b><span>runways available, at 259 airports</span></li>
+    <li><b>22</b><span>predefined weather profiles</span></li>
+    <li><b>26</b><span>sensor fault types</span></li>
+    <li><b>≈ 0.1 s</b><span>per frame, about 40 s for an approach of 270 to 405 frames</span></li>
+  </ul>
 </section>
 
 <section class="wrap sec">
   <h2>The pipeline, in four steps</h2>
-  <ol class="route"><li><h3>Generate</h3><p>The scenario is described as constraints in an XML file: trajectory, weather, rendering, faults. TAF (LAAS-CNRS) samples values with the z3 solver, and deviations from the glide path follow an Ornstein-Uhlenbeck process.</p><span class=out>→ scenarios + camera poses</span></li><li><h3>Render</h3><p>X-Plane 12 renders every frame of the approach, with the weather driven by a Python plugin. Sensor faults are then applied to the images.</p><span class=out>→ clean and degraded images</span></li><li><h3>Ground truth</h3><p>LARD (ONERA, IRT Saint Exupéry, Airbus) projects the runway's known geometry into each image, so we know exactly where it is.</p><span class=out>→ reference boxes</span></li><li><h3>Evaluate</h3><p>The chosen detector (YOLOv8) predicts the runway. We measure IoU, AP, F1, precision and recall per scenario, plus the safety metrics of the ML monitors.</p><span class=out>→ pipeline_report.json</span></li></ol>
-</section>
-
-<section class="wrap sec">
-  <ul class="big">
-    <li><b>22</b><span>weather profiles: fog, rain, snow, clouds, at several intensities</span></li>
-    <li><b>26</b><span>sensor fault types, each with severity, start and duration</span></li>
-    <li><b>≈ 980</b><span>runways the generator can draw from</span></li>
-    <li><b>1</b><span>command to run it all (full_evaluate)</span></li>
-  </ul>
+  <ol class="route"><li><h3>Generate</h3><p>The scenario is described as constraints in an XML file. TAF (LAAS-CNRS) samples values with the z3 solver, then the trajectory model computes the camera position for every frame.</p><span class=out>→ scenarios + camera poses</span></li><li><h3>Render</h3><p>X-Plane 12, driven without any intervention, renders every frame; weather goes through its official interface. Sensor faults are applied afterwards.</p><span class=out>→ clean and degraded images</span></li><li><h3>Ground truth</h3><p>LARD (ONERA, IRT Saint Exupéry, Airbus) projects the runway's known geometry into every frame.</p><span class=out>→ reference boxes</span></li><li><h3>Evaluate</h3><p>The detector predicts the runway; we measure IoU, AP, F1, precision and recall, and the monitors' safety metrics.</p><span class=out>→ pipeline_report.json</span></li></ol>
+  <figure class="fig wide rise"><img src="/ilias-ibishev-q7k2/lardon/architecture.png" alt="Architecture diagram: TAF generator, X-Plane 12, corruption module and LARD." width="1259" height="413" loading="lazy"><figcaption>LARDON's architecture, from the scenario description to the datasets produced.</figcaption></figure>
 </section>
 
 <section class="wrap sec">
   <div class="prose">
     <div>
-      <h2>What came out of it</h2>
-      <ul class="stack"><li>Python</li><li>TAF · z3</li><li>X-Plane 12 · XPPython3</li><li>LARD</li><li>YOLOv8 · PyTorch</li><li>XML</li><li>Jupyter</li></ul>
+      <h2>Credible, reproducible trajectories</h2>
+      <p class="muted" style="margin-top:14px">The aircraft follows a 3° glide path to the runway. Deviations around that path follow an Ornstein-Uhlenbeck process, gradually pulled back to the centreline on final. After calibration, deviations dropped by 47 to 62%, within the tolerances of a Category I ILS approach.</p>
+      <p class="muted" style="margin-top:12px">The same seed produces exactly the same trajectory, whatever the frame rate: a clean approach and its degraded version can be compared frame by frame.</p>
+    </div>
+    <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/trajectoire.png" alt="Charts of lateral deviation and altitude along the approach." width="983" height="705" loading="lazy"><figcaption>A generated trajectory, seen from above and in profile.</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2 style="margin-bottom:12px">Adverse conditions, on demand</h2>
+  <p class="lead" style="margin-bottom:28px">Weather changes the scene inside the simulator; sensor faults degrade the image after capture. The 26 faults cover five families: sensor noise, optical defects, exposure defects, digital artefacts and environmental degradation. Part of them follow Hendrycks and Dietterich's reference robustness benchmark.</p>
+  <div class="pair">
+    <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/meteo.jpg" alt="Four approach views in clear weather, fog, rain and dusk." width="950" height="1122" loading="lazy"><figcaption>Injected weather: reference, fog, fog and rain, stratus at dusk.</figcaption></figure>
+    <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/fautes.jpg" alt="Grid of degraded frames: noise, blur, vignetting, overexposure, drops, glare…" width="881" height="1412" loading="lazy"><figcaption>Twelve of the twenty-six sensor faults, on the same frame.</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="prose">
+    <div>
+      <h2>The case study: a detector and its monitors</h2>
+      <p class="muted" style="margin-top:14px">To run the evaluation chain on a real system, I trained a YOLOv8n detector on the LARD dataset: 3 million parameters, 1 ms per frame. On the 3,999 validation images it reaches 0.908 mAP@0.5, 0.864 precision and 0.851 recall.</p>
+      <p class="muted" style="margin-top:12px">A monitor decides, frame by frame, whether to accept or reject the prediction. Crossed with the model's actual error, known from the ground truth, this gives three safety metrics: safety gain, residual hazard and availability cost. The chain is in place; comparing the monitors from the literature remains to be done.</p>
+    </div>
+    <div class="stackfig">
+      <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/entrainement.png" alt="mAP, precision and recall curves rising then levelling off." width="1133" height="651" loading="lazy"><figcaption>Validation metrics over the 50 training epochs.</figcaption></figure>
+      <figure class="fig  rise"><img src="/ilias-ibishev-q7k2/lardon/moniteur.png" alt="Matrix: nominal, safety gain, residual hazard, availability cost." width="867" height="538" loading="lazy"><figcaption>The four cases between the model's error and the monitor's decision.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2 style="margin-bottom:24px">What I took from it</h2>
+  <div class="lessons"><div><h3>Realism is not noise</h3><p>Trajectories with the right amplitude still looked implausible. It took a rate limiter, roll coupled to lateral drift and separate correlation times. None of these flaws showed in the statistics: only visual inspection revealed them.</p></div><div><h3>An exact ground truth is a problem in itself</h3><p>A wrong label silently invalidates every measurement downstream. Two systematic errors were found and fixed, one of them in LARD, together with its development team.</p></div><div><h3>The effort lies in undocumented interfaces</h3><p>The real behaviour of X-Plane's weather interface had to be worked out by experiment. That invisible work weighed most on the schedule.</p></div></div>
+</section>
+
+<section class="wrap sec">
+  <div class="prose">
+    <div>
+      <h2>Code and release</h2>
+      <ul class="stack"><li>Python</li><li>TAF · z3</li><li>X-Plane 12 · XPPython3</li><li>LARD</li><li>YOLOv8 · PyTorch</li><li>Albumentations</li><li>Jupyter</li></ul>
     </div>
     <div>
-      <p>The official version of the tool is hosted on the LAAS GitLab, and a scientific paper is being written.</p>
-      <p>The GitHub repository below is my working copy, unofficial and no longer updated. It holds the code and the full documentation.</p>
+      <p>The tool is documented and openly released; its official version is hosted on the LAAS GitLab, and a scientific paper is being written.</p>
+      <p>The GitHub repository is my working copy, unofficial and no longer updated.</p>
       <div class="links"><a class="btn" href="https://github.com/Shishiroro/ProjetLAASMonitoring">Code on GitHub</a><a class="btn alt" href="https://gitlab.laas.fr/mdario/lardon">Official version (LAAS GitLab)</a></div>
     </div>
   </div>
@@ -85,6 +105,5 @@
   <span>Ilias Ibishev · AI engineer · La Louvière, Belgium</span>
   <span><a href="mailto:ibishev.ilias@outlook.com">ibishev.ilias@outlook.com</a> · <a href="https://github.com/Shishiroro">GitHub</a> · <a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
 </footer>
-<script src="/ilias-ibishev-q7k2/assets/approach.js" defer></script>
 </body>
 </html>
