@@ -26,7 +26,7 @@
   const glow = fine ? document.createElement("div") : null;
   if (glow) {
     glow.setAttribute("aria-hidden", "true");
-    glow.style.cssText = "position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(circle," + "rgba(" + THEMES[page][1].join(",") + ",.16) 0%,rgba(" + THEMES[page][1].join(",") + ",.05) 38%,transparent 68%)";
+    glow.style.cssText = "position:fixed;left:0;top:0;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(circle," + "rgba(" + THEMES[page][1].join(",") + ",.2) 0%,rgba(" + THEMES[page][1].join(",") + ",.06) 40%,transparent 70%)";
     document.body.appendChild(glow);
   }
 
