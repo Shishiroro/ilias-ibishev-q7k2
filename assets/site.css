@@ -2,9 +2,9 @@
    IDEA   le site est un nuage de points : un terrain scanné en continu défile derrière chaque page
    PICTURE terrain de points animé (assets/bg.js), qui change de teinte selon le projet
    COLOUR noir #050507, lavande (accueil, CV), cyan (LARDON, l'aéronautique), ambre (Artemis, le feu)
-   TYPE   Syne (titres), Inter (texte), IBM Plex Mono (données, instruments)
+   TYPE   Inter Tight (titres), Inter (texte), IBM Plex Mono (données, instruments)
    LAYOUT héros plein écran au-dessus du terrain ; panneaux translucides qui défilent par-dessus */
-:root{color-scheme:dark;--bg:#050507;--bg2:rgba(14,13,22,.72);--panel:rgba(8,8,12,.7);--ink:#EDEBFA;--muted:#B3AFCB;--line:rgba(196,181,253,.18);--blue:#67E8F9;--red:#FDBA74;--acc:#C4B5FD;--head:Syne,system-ui,sans-serif;--serif:Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root{color-scheme:dark;--bg:#050507;--bg2:rgba(14,13,22,.72);--panel:rgba(8,8,12,.7);--ink:#EDEBFA;--muted:#B3AFCB;--line:rgba(196,181,253,.18);--blue:#67E8F9;--red:#FDBA74;--acc:#C4B5FD;--head:"Inter Tight",Inter,system-ui,sans-serif;--serif:Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 @view-transition{navigation:auto}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px;background:var(--bg)}
