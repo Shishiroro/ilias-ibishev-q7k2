@@ -166,9 +166,9 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--acc)}
 .lessons p{color:var(--muted);margin-top:8px;font-size:.97rem}
 @media (max-width:760px){.pair,.lessons{grid-template-columns:minmax(0,1fr)}}
 
-.big-btn{min-height:80px;width:100%;justify-content:center;padding:0 32px;font:700 clamp(1.4rem,2.6vw,1.9rem) var(--head);letter-spacing:-.01em;background:var(--blue);color:var(--bg);margin-top:auto;border-radius:14px}
-.big-btn:hover{box-shadow:0 14px 40px -14px var(--blue)}
-.big-btn.red{background:var(--red)}.big-btn.red:hover{box-shadow:0 14px 40px -14px var(--red)}
+.big-btn{min-height:80px;width:100%;justify-content:center;padding:0 32px;font:700 clamp(1.4rem,2.6vw,1.9rem) var(--head);letter-spacing:-.01em;background:#7A1426;color:#FFEDEF;border:1px solid #A3243A;margin-top:auto;border-radius:14px}
+.big-btn:hover,.big-btn.red:hover{background:#8E1A2E;box-shadow:0 14px 40px -14px #E0405A}
+.big-btn.red{background:#7A1426}
 .plate{height:100%}
 
 /* click to enlarge */
