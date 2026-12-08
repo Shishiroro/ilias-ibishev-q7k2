@@ -1,10 +1,10 @@
 /* VOICE  précis et calme : un dossier d'ingénieur, lu sur fond de relevé LiDAR
    IDEA   le site est un nuage de points : un terrain scanné en continu défile derrière chaque page
    PICTURE terrain de points animé (assets/bg.js), qui change de teinte selon le projet
-   COLOUR noir #050507, lavande (accueil, CV), cyan (LARDON, l'aéronautique), ambre (Artemis, le feu)
+   COLOUR noir #050507, lavande (accueil, CV), rouge (LARDON), bois chaud (Artemis)
    TYPE   Inter Tight (titres), Inter (texte), IBM Plex Mono (données, instruments)
    LAYOUT héros plein écran au-dessus du terrain ; panneaux translucides qui défilent par-dessus */
-:root{color-scheme:dark;--bg:#050507;--bg2:rgba(14,13,22,.72);--panel:rgba(8,8,12,.7);--ink:#EDEBFA;--muted:#B3AFCB;--line:rgba(196,181,253,.18);--blue:#67E8F9;--red:#FDBA74;--acc:#C4B5FD;--head:"Inter Tight",Inter,system-ui,sans-serif;--serif:Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root{color-scheme:dark;--bg:#050507;--bg2:rgba(14,13,22,.72);--panel:rgba(8,8,12,.7);--ink:#EDEBFA;--muted:#B3AFCB;--line:rgba(196,181,253,.18);--blue:#E2475E;--red:#C47A45;--acc:#C4B5FD;--head:"Inter Tight",Inter,system-ui,sans-serif;--serif:Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 @view-transition{navigation:auto}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px;background:var(--bg)}
@@ -106,8 +106,8 @@ p{margin:0;max-width:66ch}
 @media (max-width:520px){.route{grid-template-columns:minmax(0,1fr)}.route li::after{display:none}}
 .big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:24px 0;border-block:1px solid var(--line)}
 .big li{display:flex;flex-direction:column}
-.big b{font:800 clamp(2.1rem,5vw,3.3rem)/1 var(--head);color:var(--blue);font-variant-numeric:tabular-nums;text-shadow:0 0 28px rgba(103,232,249,.25)}
-.big.red b{color:var(--red);text-shadow:0 0 28px rgba(253,186,116,.25)}
+.big b{font:800 clamp(2.1rem,5vw,3.3rem)/1 var(--head);color:var(--blue);font-variant-numeric:tabular-nums;text-shadow:0 0 28px rgba(226,71,94,.25)}
+.big.red b{color:var(--red);text-shadow:0 0 28px rgba(196,122,69,.25)}
 .big span{color:var(--muted);font-size:.9rem;margin-top:6px}
 @media (max-width:700px){.big{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
 .stack{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0 0;padding:0}
@@ -168,7 +168,8 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--acc)}
 
 .big-btn{min-height:80px;width:100%;justify-content:center;padding:0 32px;font:700 clamp(1.4rem,2.6vw,1.9rem) var(--head);letter-spacing:-.01em;background:#7A1426;color:#FFEDEF;border:1px solid #A3243A;margin-top:auto;border-radius:14px}
 .big-btn:hover,.big-btn.red:hover{background:#8E1A2E;box-shadow:0 14px 40px -14px #E0405A}
-.big-btn.red{background:#7A1426}
+.big-btn.red{background:#6E4323;border-color:#94603A;color:#FBEFE3}
+.big-btn.red:hover{background:#7E4E2A;box-shadow:0 14px 40px -14px #C47A45}
 .plate{height:100%}
 
 /* click to enlarge */
