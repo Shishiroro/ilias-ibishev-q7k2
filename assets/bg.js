@@ -1,6 +1,6 @@
 // Animated point-cloud terrain behind every page (canvas#bg).
 // The terrain flows toward the viewer, a LiDAR-like scan beam sweeps it, and the pointer tilts the camera a little.
-// Its tint follows the page: cyan for LARDON, amber for Artemis, lavender elsewhere. It dims as you scroll so text stays readable.
+// Its tint follows the page: red for LARDON, warm wood for Artemis, lavender elsewhere. It dims as you scroll so text stays readable.
 // With a mouse, the cursor acts as a scanner lens: nearby points rise and brighten, and a soft glow follows it.
 // With "reduce motion" on, it is drawn once and stays still, without the cursor effect.
 (() => {
@@ -13,8 +13,8 @@
   const isHome = !/\/(lardon|artemis|cv)\//.test(path);
   const THEMES = {
     home:    [[216, 208, 255], [169, 155, 255], [139, 124, 246], [244, 240, 255]],
-    lardon:  [[200, 246, 255], [103, 232, 249], [34, 160, 196], [236, 254, 255]],
-    artemis: [[255, 228, 200], [253, 186, 116], [214, 128, 58], [255, 247, 237]]
+    lardon:  [[255, 196, 204], [226, 71, 94], [150, 32, 52], [255, 234, 238]],
+    artemis: [[236, 196, 158], [196, 122, 69], [128, 78, 40], [252, 232, 210]]
   };
   const cols = THEMES[page].map((c) => "rgb(" + c.join(",") + ")");
   const NX = 150, NZ = 84, DZ = 0.52, DU = 0.42, Z0 = 2.4, ZMAX = Z0 + NZ * DZ, CAMH = 2.6, SPEED = 1.1;
