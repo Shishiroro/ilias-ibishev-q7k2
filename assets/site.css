@@ -232,3 +232,23 @@ h1.long{font-size:clamp(2rem,4.2vw,3.3rem)}
 @media (max-width:480px){.mtx{padding:12px;gap:6px}.mtx .cell b{font-size:.86rem}}
 .mtx-r:nth-of-type(5){grid-row:3}.mtx-r:nth-of-type(6){grid-row:4}
 .mtx .rh{grid-column:3;grid-row:3}.mtx .sg{grid-column:4;grid-row:3}.mtx .nom{grid-column:3;grid-row:4}.mtx .ac{grid-column:4;grid-row:4}
+
+/* Artemis demo: caption and chapters */
+.figcap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:12px;font-size:.9rem;color:var(--muted)}
+.chaps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chaps[hidden]{display:none}
+.chaps button{font:500 .84rem var(--mono);color:var(--ink);background:rgba(5,5,7,.5);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;transition:border-color .2s,background .2s}
+.chaps button:hover{border-color:var(--red)}
+.chaps button[aria-current]{background:#6E4323;border-color:#94603A;color:#FBEFE3}
+.phead .ctas{margin-top:24px}
+.choices{margin:0;display:grid;gap:20px}
+.choices dt{font-weight:600}
+.choices dd{margin:4px 0 0;color:var(--muted)}
+
+/* the line above the name keeps its small size; the language switch is centred */
+.hero .phead .lead{font-size:.82rem;color:var(--acc);max-width:none}
+.lang{align-items:center}
+.top nav .lang a{padding:7px 10px}
+.big.three{column-gap:clamp(20px,3.4vw,44px)}
+.nb{white-space:nowrap}
+@media (min-width:761px){.big.three b{font-size:clamp(1.9rem,4.2vw,3rem)}}

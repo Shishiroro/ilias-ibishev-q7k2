@@ -5,11 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Artemis · Ilias Ibishev</title>
+<meta name="description" content="Artemis checks fire doors one by one against their technical approvals. 1 min 16 demo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Artemis · Ilias Ibishev">
+<meta property="og:description" content="Artemis checks fire doors one by one against their technical approvals. 1 min 16 demo.">
+<meta property="og:url" content="https://shishiroro.github.io/ilias-ibishev-q7k2/en/artemis/">
+<meta property="og:image" content="https://shishiroro.github.io/ilias-ibishev-q7k2/artemis/artemis-demo-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/ilias-ibishev-q7k2/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="fr" href="/ilias-ibishev-q7k2/artemis/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css?v=nuage4">
+<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css?v=nuage5">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -18,28 +26,30 @@
   <nav aria-label="Pages"><a href="/ilias-ibishev-q7k2/en/lardon/">LARDON</a><a href="/ilias-ibishev-q7k2/en/artemis/" aria-current=page>Artemis</a><a href="/ilias-ibishev-q7k2/en/cv/">Résumé</a><span class="lang" aria-label="Language"><a href="/ilias-ibishev-q7k2/artemis/" hreflang="fr" lang="fr">FR</a><span>EN</span></span></nav>
 </header>
 <main>
-<section class="wrap phead">
+<section class="wrap phead" style="grid-template-columns:minmax(0,1fr)">
   <div>
-    <h1>Artemis: checking fire-door requests against their technical approvals</h1>
-    <p class="lead" style="margin-top:16px">For every price request, a manufacturer must check, door by door, what its approvals (ATG reports) allow it to sell. Artemis does that reading with an AI model; the specialist reviews and decides.</p>
+    <h1 style="max-width:22ch">Artemis: checking fire doors one by one against their technical approvals</h1>
+    <p class="lead" style="margin-top:16px">For every price request, a manufacturer must check, door by door, what its approvals (ATG reports) allow it to sell. Artemis reads the specification with an AI model, compares every door with the approvals and prepares the schedule. The specialist reviews and decides.</p>
+    <div class="ctas"><a class="btn" href="https://artemis-tech.be/en/">Visit the Artemis website</a></div>
   </div>
 </section>
 
 <section class="wrap">
   <figure class="film rise" style="margin:0">
-    <video controls playsinline muted preload="none" poster="/ilias-ibishev-q7k2/artemis/artemis-demo.jpg?v=2" width="1280" height="720"><source src="/ilias-ibishev-q7k2/artemis/artemis-demo.mp4" type="video/mp4"></video>
-    <figcaption class="figcap"><span>1 min 37 demo, no sound, interface in French.</span><span>Fictional example: site, approvals and products are made up.</span></figcaption>
+    <video id="film" controls playsinline muted preload="none" poster="/ilias-ibishev-q7k2/artemis/artemis-demo-en.jpg?v=3" width="1920" height="1080" aria-label="Artemis demo, no sound"><source src="/ilias-ibishev-q7k2/artemis/artemis-demo-en.mp4?v=3" type="video/mp4"></video>
+    <div class="chaps" id="chaps" role="group" aria-label="Go to a step of the demo" hidden><button type="button" data-t="0">The problem</button><button type="button" data-t="18.4">The request</button><button type="button" data-t="31.4">The questions</button><button type="button" data-t="36.2">The verdicts</button><button type="button" data-t="55.6">The schedule</button><button type="button" data-t="60.4">Pricing, in progress</button></div>
+    <figcaption class="figcap"><span>1 min 16 demo, no sound.</span><span>Made-up example: site, approvals and products are invented.</span></figcaption>
   </figure>
 </section>
 
 <section class="wrap sec">
   <h2>How it works</h2>
-  <ol class="route red"><li><h3>The request</h3><p>The salesperson pastes the client's email and adds the attachments: specification, plans, schedule, photos.</p></li><li><h3>The approvals</h3><p>They tick the technical approvals (ATG reports) to compare against. The PDFs are sent to the model page by page, as images.</p></li><li><h3>The questions</h3><p>The model reads everything and asks the specialist the few questions it cannot settle alone.</p></li><li><h3>The report</h3><p>One verdict per door, the cited page of the approval, reservations and questions for the client, as a PDF. Then each door's hardware and the Excel schedule.</p></li></ol>
+  <ol class="route red"><li><h3>The request</h3><p>The salesperson pastes the client's email, adds the attachments (specification, plans, schedule, photos) and ticks the approvals to compare against.</p></li><li><h3>The questions</h3><p>The model reads everything, requirement by requirement. What it cannot settle alone, it asks the specialist.</p></li><li><h3>The verdicts</h3><p>One verdict per door, with the paragraph and page of the approval, the reservations and the questions for the client. The report comes out as a PDF.</p></li><li><h3>The schedule</h3><p>Each door's hardware, filled into an Excel file. Next step, in development: pricing from the price grids.</p></li></ol>
 </section>
 
 <section class="wrap sec">
   <ul class="big red three">
-    <li><b>62 doors in ≈ 10 min</b><span>a real project taken as an example, with a 52-page specification</span></li>
+    <li><b>62 doors in 11 min</b><span>a real file, with a 52-page specification; by hand it takes a day, sometimes several</span></li>
     <li><b>3</b><span>languages: French, English, Dutch</span></li>
     <li><b>PDF + Excel</b><span>the per-door report and the schedule, ready to review</span></li>
   </ul>
@@ -50,24 +60,27 @@
     <div>
       <h2>My AI choices</h2>
       <ul class="stack"><li>Python</li><li>LLM</li><li>Flask · htmx</li><li>SQLite</li><li>pytest</li><li>GitHub Actions</li></ul>
+      <p class="note" style="margin-top:22px">Built as a pair with Axel Hoffmann (backend and infrastructure). The code is private; I can walk through it in an interview.</p>
     </div>
-    <div>
-      <p>Structured outputs: the model fills a fixed JSON schema that the tool turns into a report and a PDF.</p>
-      <p>Checked citations: the tool re-checks every cited approval page itself before showing the report.</p>
-      <p>Controlled cost: prompt caching between the two steps of the analysis, and the cost tracked for each file.</p>
-      <p>The human keeps the decision: the model asks the specialist instead of guessing, and every conclusion points to the approval that supports it.</p>
-    </div>
+    <dl class="choices">
+      <div><dt>Structured outputs</dt><dd>The model fills a fixed JSON schema that the tool turns into a report and a PDF.</dd></div>
+      <div><dt>References double-checked, without AI</dt><dd>The tool checks that every paragraph cited is really on the stated page of the approval.</dd></div>
+      <div><dt>No OK without evidence</dt><dd>If the approval has expired, has too low a rating, or no reference can be found, the tool adds a reservation or lowers the verdict itself.</dd></div>
+      <div><dt>Reliability is measured</dt><dd>A test bench of 60 made-up files (569 doors, with traps) counts the doors wrongly approved. The answer key is computed by a program, without AI.</dd></div>
+      <div><dt>Controlled cost</dt><dd>Prompt caching between the two steps of the analysis, and the cost tracked for each file.</dd></div>
+      <div><dt>People decide</dt><dd>The model asks instead of guessing. The estimator reviews, corrects and has the last word.</dd></div>
+    </dl>
   </div>
 </section>
 
 <section class="wrap">
-  <p class="note">The code is private (client tool); I can walk through it in an interview.</p>
   <nav class="next" aria-label="Next"><a href="/ilias-ibishev-q7k2/en/lardon/">← LARDON</a><a href="/ilias-ibishev-q7k2/en/cv/">Résumé →</a></nav>
 </section>
 </main>
 <dialog class="lightbox" id="lightbox" aria-label="Enlarged image"><button type="button" class="close" aria-label="Close">×</button><img alt=""></dialog>
 <script src="/ilias-ibishev-q7k2/assets/bg.js?v=nuage4" defer></script>
 <script src="/ilias-ibishev-q7k2/assets/zoom.js?v=nuage4" defer></script>
+<script src="/ilias-ibishev-q7k2/assets/demo.js?v=nuage5" defer></script>
 <footer class="wrap">
   <span>Ilias Ibishev · AI engineer · La Louvière, Belgium</span>
   <span><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a> · <a href="https://github.com/Shishiroro">GitHub</a> · <a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
