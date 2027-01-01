@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-page="artemis">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,32 +10,30 @@
 <meta property="og:title" content="Artemis · Ilias Ibishev">
 <meta property="og:description" content="Artemis vérifie des portes coupe-feu une par une dans leurs agréments techniques. Démo de 1 min 16.">
 <meta property="og:url" content="https://shishiroro.github.io/ilias-ibishev-q7k2/artemis/">
-<meta property="og:image" content="https://shishiroro.github.io/ilias-ibishev-q7k2/artemis/artemis-demo.jpg">
+<meta property="og:image" content="https://shishiroro.github.io/ilias-ibishev-q7k2/assets/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/ilias-ibishev-q7k2/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="/ilias-ibishev-q7k2/en/artemis/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css?v=nuage6">
+<link rel="preload" href="/ilias-ibishev-q7k2/assets/fonts/B612-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css?v=approche1">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
-<header class="wrap top">
+<header class="top">
   <a class="me" href="/ilias-ibishev-q7k2/">Ilias Ibishev</a>
-  <nav aria-label="Pages"><a href="/ilias-ibishev-q7k2/lardon/">LARDON</a><a href="/ilias-ibishev-q7k2/artemis/" aria-current=page>Artemis</a><a href="/ilias-ibishev-q7k2/cv/">CV</a><span class="lang" aria-label="Langue"><span>FR</span><a href="/ilias-ibishev-q7k2/en/artemis/" hreflang="en" lang="en">EN</a></span></nav>
+  <nav aria-label="Pages"><a href="/ilias-ibishev-q7k2/lardon/">LARDON</a><a href="/ilias-ibishev-q7k2/artemis/" aria-current="page">Artemis</a><a href="/ilias-ibishev-q7k2/cv/">CV</a><a class="lang" href="/ilias-ibishev-q7k2/en/artemis/" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
 </header>
 <main>
-<section class="wrap phead" style="grid-template-columns:minmax(0,1fr)">
+<section class="wrap phead solo">
   <div>
-    <h1 style="max-width:22ch">Artemis : vérifier des portes <span class="nb">coupe-feu</span> une par une dans leurs agréments techniques</h1>
+    <h1>Artemis : vérifier des portes <span class="nb">coupe-feu</span> une par une dans leurs agréments techniques</h1>
     <p class="lead" style="margin-top:16px">Pour chaque demande de prix, un fabricant doit vérifier porte par porte ce que ses agréments (PV ATG) l'autorisent à vendre. Artemis lit le cahier des charges avec un modèle d'IA, compare chaque porte aux PV et prépare le bordereau. Le spécialiste relit et décide.</p>
     <div class="ctas"><a class="btn" href="https://artemis-tech.be/">Voir le site d'Artemis</a></div>
   </div>
 </section>
 
 <section class="wrap">
-  <figure class="film rise" style="margin:0">
+  <figure class="film rise">
     <video id="film" controls playsinline muted preload="none" poster="/ilias-ibishev-q7k2/artemis/artemis-demo.jpg?v=3" width="1920" height="1080" aria-label="Démonstration d'Artemis, sans son"><source src="/ilias-ibishev-q7k2/artemis/artemis-demo.mp4?v=3" type="video/mp4"></video>
     <div class="chaps" id="chaps" role="group" aria-label="Aller à une étape de la démo" hidden><button type="button" data-t="0">Le problème</button><button type="button" data-t="18.4">La demande</button><button type="button" data-t="31.4">Les questions</button><button type="button" data-t="36.2">Les verdicts</button><button type="button" data-t="55.6">Le bordereau</button><button type="button" data-t="60.4">Le chiffrage, en cours</button></div>
     <figcaption class="figcap"><span>Démo de 1 min 16, sans son.</span><span>Exemple fictif : chantier, PV et produits inventés.</span></figcaption>
@@ -44,11 +42,11 @@
 
 <section class="wrap sec">
   <h2>Comment ça marche</h2>
-  <ol class="route red"><li><h3>La demande</h3><p>Le commercial colle le mail du client, ajoute ses pièces (cahier des charges, plans, bordereau, photos) et coche les PV à comparer.</p></li><li><h3>Les questions</h3><p>Le modèle lit tout, exigence par exigence. Ce qu'il ne peut pas trancher seul, il le demande au spécialiste.</p></li><li><h3>Les verdicts</h3><p>Un verdict par porte, avec le paragraphe et la page du PV, les réserves et les questions à poser au client. Le rapport sort en PDF.</p></li><li><h3>Le bordereau</h3><p>L'équipement de chaque porte, rempli dans un fichier Excel. Prochaine étape, en cours de développement : le chiffrage à partir des grilles de prix.</p></li></ol>
+  <ol class="route"><li><h3>La demande</h3><p>Le commercial colle le mail du client, ajoute ses pièces (cahier des charges, plans, bordereau, photos) et coche les PV à comparer.</p></li><li><h3>Les questions</h3><p>Le modèle lit tout, exigence par exigence. Ce qu'il ne peut pas trancher seul, il le demande au spécialiste.</p></li><li><h3>Les verdicts</h3><p>Un verdict par porte, avec le paragraphe et la page du PV, les réserves et les questions à poser au client. Le rapport sort en PDF.</p></li><li><h3>Le bordereau</h3><p>L'équipement de chaque porte, rempli dans un fichier Excel. Prochaine étape, en cours de développement : le chiffrage à partir des grilles de prix.</p></li></ol>
 </section>
 
 <section class="wrap sec">
-  <ul class="big red three">
+  <ul class="big three">
     <li><b>62 portes en 11 min</b><span>un vrai dossier, avec un cahier des charges de 52 pages ; à la main, une journée, parfois plusieurs</span></li>
     <li><b>3</b><span>langues : français, anglais, néerlandais</span></li>
     <li><b>PDF + Excel</b><span>le rapport par porte et le bordereau, prêts à relire</span></li>
@@ -59,14 +57,14 @@
   <div class="prose">
     <div>
       <h2>Mes choix côté IA</h2>
-      <ul class="stack"><li>Python</li><li>LLM</li><li>Flask · htmx</li><li>SQLite</li><li>pytest</li><li>GitHub Actions</li></ul>
+      <ul class="stack"><li>Python</li><li>API Claude</li><li>Flask</li><li>htmx</li><li>SQLite</li><li>pytest</li><li>GitHub Actions</li></ul>
       <p class="note" style="margin-top:22px">Développé en binôme avec Axel Hoffmann (backend et infrastructure). Le code est privé ; je peux le présenter en entretien.</p>
     </div>
     <dl class="choices">
       <div><dt>Des sorties structurées</dt><dd>Le modèle remplit un schéma JSON fixe, que l'outil transforme en rapport et en PDF.</dd></div>
       <div><dt>Des références recontrôlées, sans IA</dt><dd>L'outil vérifie que chaque paragraphe cité se trouve bien à la page annoncée du PV.</dd></div>
       <div><dt>Pas de OK sans preuve</dt><dd>Si le PV est expiré, d'un degré trop faible ou si aucune référence n'est retrouvée, l'outil ajoute une réserve ou abaisse le verdict lui-même.</dd></div>
-      <div><dt>La fiabilité se mesure</dt><dd>Un banc d'essai de 60 dossiers fictifs (569 portes, avec des pièges) compte les portes validées à tort. Le corrigé est calculé par un programme, sans IA.</dd></div>
+      <div><dt>Un banc d'essai pour les erreurs graves</dt><dd>60 dossiers fictifs (569 portes, avec des pièges) servent à compter les portes validées à tort. Le corrigé est calculé par un programme, sans IA.</dd></div>
       <div><dt>Un coût maîtrisé</dt><dd>Cache de prompt entre les deux étapes de l'analyse, et coût suivi pour chaque dossier.</dd></div>
       <div><dt>L'humain décide</dt><dd>Le modèle pose ses questions au lieu de deviner. Le deviseur relit, corrige et garde le dernier mot.</dd></div>
     </dl>
@@ -77,13 +75,11 @@
   <nav class="next" aria-label="Suite"><a href="/ilias-ibishev-q7k2/lardon/">← LARDON</a><a href="/ilias-ibishev-q7k2/cv/">CV →</a></nav>
 </section>
 </main>
-<dialog class="lightbox" id="lightbox" aria-label="Image agrandie"><button type="button" class="close" aria-label="Fermer">×</button><img alt=""></dialog>
-<script src="/ilias-ibishev-q7k2/assets/bg.js?v=nuage4" defer></script>
-<script src="/ilias-ibishev-q7k2/assets/zoom.js?v=nuage4" defer></script>
-<script src="/ilias-ibishev-q7k2/assets/demo.js?v=nuage5" defer></script>
+<script src="/ilias-ibishev-q7k2/assets/bg.js?v=approche1" defer></script>
+<script src="/ilias-ibishev-q7k2/assets/demo.js?v=approche1" defer></script>
 <footer class="wrap">
-  <span>Ilias Ibishev · Ingénieur IA · La Louvière, Belgique</span>
-  <span><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a> · <a href="https://github.com/Shishiroro">GitHub</a> · <a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
+  <span>La Louvière, Belgique</span>
+  <span><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a><a href="https://github.com/Shishiroro">GitHub</a><a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
 </footer>
 </body>
 </html>

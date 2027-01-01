@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-page="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,64 +10,50 @@
 <meta property="og:title" content="Ilias Ibishev">
 <meta property="og:description" content="Ingénieur IA : vision par ordinateur, données synthétiques et LLM. Deux projets, de la recherche au produit.">
 <meta property="og:url" content="https://shishiroro.github.io/ilias-ibishev-q7k2/">
-<meta property="og:image" content="https://shishiroro.github.io/ilias-ibishev-q7k2/lardon/rendu-detection-1.jpg">
+<meta property="og:image" content="https://shishiroro.github.io/ilias-ibishev-q7k2/assets/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/ilias-ibishev-q7k2/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="/ilias-ibishev-q7k2/en/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css?v=nuage6">
+<link rel="preload" href="/ilias-ibishev-q7k2/assets/fonts/B612-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css?v=approche1">
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
-<header class="wrap top">
+<canvas id="bg" data-runway="piste" aria-hidden="true"></canvas>
+<header class="top">
   <a class="me" href="/ilias-ibishev-q7k2/">Ilias Ibishev</a>
-  <nav aria-label="Pages"><a href="/ilias-ibishev-q7k2/lardon/">LARDON</a><a href="/ilias-ibishev-q7k2/artemis/">Artemis</a><a href="/ilias-ibishev-q7k2/cv/">CV</a><span class="lang" aria-label="Langue"><span>FR</span><a href="/ilias-ibishev-q7k2/en/" hreflang="en" lang="en">EN</a></span></nav>
+  <nav aria-label="Pages"><a href="/ilias-ibishev-q7k2/lardon/">LARDON</a><a href="/ilias-ibishev-q7k2/artemis/">Artemis</a><a href="/ilias-ibishev-q7k2/cv/">CV</a><a class="lang" href="/ilias-ibishev-q7k2/en/" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
 </header>
 <main>
-<section class="wrap hero" style="padding-block:clamp(40px,7vw,88px) 32px">
-  <div class="phead" style="padding:0">
-    <div>
-      <h1>Ilias Ibishev</h1>
-      <p class="lead" style="margin-top:14px">Ingénieur IA · machine learning et vision par ordinateur</p>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:18px">
-      <p>Ingénieur industriel en IA et Big Data. Je conçois des outils d'IA de bout en bout, de la recherche au produit : vision par ordinateur, données synthétiques et LLM.</p>
-      <div class="ctas"><a class="btn" href="/ilias-ibishev-q7k2/cv/">Voir mon CV</a><a class="btn alt" href="mailto:ibishev@artemis-tech.be">M'écrire</a></div>
-    </div>
-  </div>
+<section class="wrap hero">
+  <h1>Ilias<br>Ibishev</h1>
+  <p class="role">Ingénieur IA, vision par ordinateur et LLM</p>
+  <p>En 2026, j'ai construit un pipeline qui simule des atterrissages pour éprouver un détecteur de piste, au LAAS-CNRS, et, en binôme, un outil qui vérifie des portes coupe-feu dans leurs agréments techniques.</p>
+  <div class="ctas"><a class="btn" href="/ilias-ibishev-q7k2/cv/">Voir mon CV</a><a class="btn alt" href="mailto:ibishev@artemis-tech.be">M'écrire</a></div>
+  <button class="pause" id="pause" type="button" hidden data-pause="Arrêter l'animation" data-play="Relancer l'animation"></button>
 </section>
 
-<section class="wrap" style="padding-top:clamp(24px,4vw,48px)">
-  <h2 style="margin-bottom:28px">Deux projets, de la recherche au produit</h2>
-  <div class="plates">
-    <article class="plate rise">
-      <span class="tag">LAAS-CNRS · Toulouse · 2026</span>
-      <img src="/ilias-ibishev-q7k2/lardon/rendu-detection-1.jpg" alt="Approche rendue par LARDON, la piste détectée par YOLOv8." width="900" height="900" loading="lazy">
-      <h3>Génération de données pour l'évaluation de moniteurs de modèle ML critiques : application à la détection de pistes d'atterrissage</h3>
-      <p class="muted">Mon travail de fin d'études. Un pipeline de bout en bout qui génère des approches d'atterrissage réalistes dans X-Plane 12, y applique météo et fautes capteur et calcule la vérité terrain, pour éprouver un détecteur de piste YOLOv8 et ses moniteurs de sûreté.</p>
-      <ul class="facts"><li><b>980</b><span>pistes, 259 aéroports</span></li><li><b>22</b><span>profils météo</span></li><li><b>26</b><span>fautes capteur</span></li></ul>
-      <a class="btn big-btn" href="/ilias-ibishev-q7k2/lardon/">Lire →</a>
-    </article>
-    <article class="plate red rise">
-      <span class="tag">Projet indépendant · 2026</span>
-      <img src="/ilias-ibishev-q7k2/artemis/artemis-demo.jpg?v=3" alt="Démo d'Artemis, exemple fictif : une porte double, et la page du PV qui répond à une exigence du client." width="1600" height="900" loading="lazy">
-      <h3>Artemis : vérifier des portes coupe-feu une par une dans leurs agréments techniques</h3>
-      <p class="muted">Un projet indépendant pour un fabricant belge de portes en bois. L'outil lit le cahier des charges avec un modèle d'IA, compare chaque porte aux agréments, pose ses questions au spécialiste, puis rend un verdict par porte, page du PV à l'appui, et le bordereau.</p>
-      <ul class="facts one"><li><b>62 portes en 11 min</b><span>un vrai dossier, avec un cahier des charges de 52 pages</span></li></ul>
-      <a class="btn big-btn red" href="/ilias-ibishev-q7k2/artemis/">Lire →</a>
-    </article>
-  </div>
-</section>
-
-<section class="wrap sec">
-  <h2>Autres projets</h2>
-  <p class="lead" style="margin-top:10px">Projets menés pendant mes études.</p>
-  <div class="others">
-    <article><h3>Classification d'images d'armes à feu</h3><p>Entraînement et fine-tuning de modèles de vision sur environ 2 500 images d'armes.</p><ul class="stack"><li>Python</li><li>Vision par ordinateur</li></ul></article>
-    <article><h3>IA pour un concours de Spectrangle</h3><p>Une stratégie de jeu pour un concours sur ce jeu de société : heuristiques maison et algorithmes inspirés de Monte Carlo.</p><ul class="stack"><li>Python</li><li>Monte Carlo</li></ul></article>
-  </div>
+<section class="wrap" aria-labelledby="projets">
+  <h2 id="projets">Deux projets, de la recherche au produit</h2>
+  <article class="feat lardon">
+    <div class="pic"><video class="autoplay" muted loop playsinline preload="none" poster="/ilias-ibishev-q7k2/lardon/detection.jpg" width="960" height="960" aria-label="Approche rendue par LARDON, avec la piste détectée image par image par YOLOv8."><source src="/ilias-ibishev-q7k2/lardon/detection.mp4" type="video/mp4"></video></div>
+    <div class="txt">
+      <p class="tag">LAAS-CNRS, Toulouse, 2026</p>
+      <h3>LARDON : des atterrissages simulés pour éprouver une IA qui détecte la piste</h3>
+      <p class="muted">Mon travail de fin d'études. Un pipeline de bout en bout qui génère des approches dans X-Plane 12, y applique météo et fautes capteur, calcule la vérité terrain et mesure le détecteur, YOLOv8.</p>
+      <ul class="facts"><li><b>980</b><span>pistes accessibles</span></li><li><b>22</b><span>profils météo</span></li><li><b>26</b><span>fautes capteur</span></li></ul>
+      <a class="btn" href="/ilias-ibishev-q7k2/lardon/">Lire LARDON →</a>
+    </div>
+  </article>
+  <article class="feat artemis">
+    <div class="pic"><img src="/ilias-ibishev-q7k2/artemis/artemis-demo.jpg?v=3" alt="Démo d'Artemis, exemple fictif : une porte double, et la page du PV qui répond à une exigence du client." width="1600" height="900" loading="lazy"></div>
+    <div class="txt">
+      <p class="tag">Projet indépendant, en binôme, 2026</p>
+      <h3>Artemis : vérifier des portes coupe-feu une par une dans leurs agréments</h3>
+      <p class="muted">Un outil pour un fabricant belge de portes en bois. Un modèle d'IA lit le cahier des charges et compare chaque porte aux agréments. Chaque verdict cite la page du PV, et le spécialiste garde le dernier mot.</p>
+      <ul class="facts"><li><b>62 portes en 11 min</b><span>un vrai dossier, avec un cahier des charges de 52 pages</span></li></ul>
+      <a class="btn" href="/ilias-ibishev-q7k2/artemis/">Lire Artemis →</a>
+    </div>
+  </article>
 </section>
 
 <section class="wrap sec">
@@ -75,29 +61,42 @@
     <div>
       <h2>Parcours</h2>
       <ol class="tl">
-        <li><span class="when">2026</span><b>LAAS-CNRS, Toulouse · Stage de fin d'études, ingénieur IA</b><p>Génération de données d'approche pour évaluer des modèles d'IA.</p></li>
-        <li><span class="when">2026</span><b>Artemis · Projet indépendant</b><p>Outil IA pour un fabricant belge de portes en bois.</p></li>
-        <li><span class="when">2024 – 2026</span><b>Master en sciences de l'ingénieur industriel · HEH, Mons</b><p>Informatique, option Intelligence artificielle et Big Data.</p></li>
-        <li><span class="when">2023 – 2024</span><b>Burniaux Consulting · Stage de bachelier, DevOps</b><p>Chaîne CI/CD : conteneurs Docker, tests et déploiements automatisés.</p></li>
+        <li><span class="when">2026</span><b>LAAS-CNRS, Toulouse : stage de fin d'études, ingénieur IA</b><p>Génération de données d'approche pour évaluer des modèles d'IA.</p></li>
+        <li><span class="when">2026</span><b>Artemis : projet indépendant</b><p>Outil IA pour un fabricant belge de portes en bois.</p></li>
+        <li><span class="when">2024 – 2026</span><b>Master en sciences de l'ingénieur industriel, HEH, Mons</b><p>Informatique, option Intelligence artificielle et Big Data.</p></li>
+        <li><span class="when">2023 – 2024</span><b>Burniaux Consulting : stage de bachelier, DevOps</b><p>Chaîne CI/CD : conteneurs Docker, tests et déploiements automatisés.</p></li>
       </ol>
     </div>
     <div>
       <h2>Compétences</h2>
-      <div class="skills" style="grid-template-columns:minmax(0,1fr)">
-        <div><b>IA et ML</b><p>Vision par ordinateur (YOLOv8), évaluation et robustesse de modèles, monitoring ML, données synthétiques.</p></div>
-        <div><b>IA générative</b><p>LLM et API Claude (prompts, sorties structurées, cache), Stable Diffusion, ComfyUI, entraînement de LoRA.</p></div>
-        <div><b>Langues</b><p>Français (langue maternelle), anglais et russe (courants).</p></div>
-      </div>
+      <dl class="skills">
+        <div><dt>IA et ML</dt><dd>Vision par ordinateur (YOLOv8), évaluation et robustesse de modèles, monitoring ML, données synthétiques.</dd></div>
+        <div><dt>IA générative</dt><dd>LLM et API Claude (prompts, sorties structurées, cache), Stable Diffusion, ComfyUI, entraînement de LoRA.</dd></div>
+        <div><dt>Développement</dt><dd>Python, PyTorch, Flask, SQLite, pytest, Docker, GitHub Actions.</dd></div>
+        <div><dt>Langues</dt><dd>Français (langue maternelle), anglais et russe (courants).</dd></div>
+      </dl>
     </div>
   </div>
 </section>
+
+<section class="wrap sec">
+  <h2>Autres projets, pendant mes études</h2>
+  <div class="others">
+    <article><h3>Classification d'images d'armes à feu</h3><p>Entraînement et fine-tuning de modèles de vision, en Python, sur environ 2 500 images d'armes.</p></article>
+    <article><h3>IA pour un concours de Spectrangle</h3><p>Une stratégie de jeu, en Python, pour un concours sur ce jeu de société : heuristiques maison et algorithmes inspirés de Monte Carlo.</p></article>
+  </div>
+</section>
+
+<section class="wrap sec contact">
+  <h2>Un poste, un projet, une question ?</h2>
+  <a class="mail" href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a>
+</section>
 </main>
-<dialog class="lightbox" id="lightbox" aria-label="Image agrandie"><button type="button" class="close" aria-label="Fermer">×</button><img alt=""></dialog>
-<script src="/ilias-ibishev-q7k2/assets/bg.js?v=nuage4" defer></script>
-<script src="/ilias-ibishev-q7k2/assets/zoom.js?v=nuage4" defer></script>
+<script src="/ilias-ibishev-q7k2/assets/bg.js?v=approche1" defer></script>
+<script src="/ilias-ibishev-q7k2/assets/zoom.js?v=approche1" defer></script>
 <footer class="wrap">
-  <span>Ilias Ibishev · Ingénieur IA · La Louvière, Belgique</span>
-  <span><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a> · <a href="https://github.com/Shishiroro">GitHub</a> · <a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
+  <span>La Louvière, Belgique</span>
+  <span><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a><a href="https://github.com/Shishiroro">GitHub</a><a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
 </footer>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="cv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,29 +10,27 @@
 <meta property="og:title" content="Résumé · Ilias Ibishev">
 <meta property="og:description" content="Résumé of Ilias Ibishev, AI engineer: machine learning and computer vision.">
 <meta property="og:url" content="https://shishiroro.github.io/ilias-ibishev-q7k2/en/cv/">
+<meta property="og:image" content="https://shishiroro.github.io/ilias-ibishev-q7k2/assets/partage-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/ilias-ibishev-q7k2/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="fr" href="/ilias-ibishev-q7k2/cv/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css?v=nuage6">
+<link rel="preload" href="/ilias-ibishev-q7k2/assets/fonts/B612-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css?v=approche1">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
-<header class="wrap top">
+<header class="top">
   <a class="me" href="/ilias-ibishev-q7k2/en/">Ilias Ibishev</a>
-  <nav aria-label="Pages"><a href="/ilias-ibishev-q7k2/en/lardon/">LARDON</a><a href="/ilias-ibishev-q7k2/en/artemis/">Artemis</a><a href="/ilias-ibishev-q7k2/en/cv/" aria-current=page>Résumé</a><span class="lang" aria-label="Language"><a href="/ilias-ibishev-q7k2/cv/" hreflang="fr" lang="fr">FR</a><span>EN</span></span></nav>
+  <nav aria-label="Pages"><a href="/ilias-ibishev-q7k2/en/lardon/">LARDON</a><a href="/ilias-ibishev-q7k2/en/artemis/">Artemis</a><a href="/ilias-ibishev-q7k2/en/cv/" aria-current="page">Résumé</a><a class="lang" href="/ilias-ibishev-q7k2/cv/" hreflang="fr" lang="fr" aria-label="Version française">FR</a></nav>
 </header>
 <main class="wrap">
-<div class="ctas no-print" style="padding-top:28px">
-  <a class="btn" href="/ilias-ibishev-q7k2/cv/CV_Ilias_Ibishev.pdf">Download the résumé (PDF, French)</a>
-</div>
+<div class="ctas cvbar no-print"><a class="btn" href="/ilias-ibishev-q7k2/cv/CV_Ilias_Ibishev_EN.pdf">Download the résumé (PDF)</a></div>
 <article class="sheet">
   <header>
-    <div><h1 style="font-size:clamp(2.2rem,5vw,3.2rem)">Ilias Ibishev</h1><p class="role">AI engineer · Machine learning and computer vision</p></div>
-    <address>La Louvière, Belgium<br><a href="tel:+32499458045">+32 499 45 80 45</a><br><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a><br><a href="https://github.com/Shishiroro">github.com/Shishiroro</a><br><a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">linkedin.com/in/ilias-ibishev</a></address>
+    <div><h1>Ilias Ibishev</h1><p class="role">AI engineer · Machine learning and computer vision</p></div>
+    <address>La Louvière, Belgium<br><a href="tel:+32499458045">+32 499 45 80 45</a><br><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a><br><a href="https://github.com/Shishiroro">github.com/Shishiroro</a><br><a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">linkedin.com/in/ilias-ibishev-3b4424388</a></address>
   </header>
-  <p class="sum">Industrial engineer in AI and Big Data. I build AI tools end to end, from research to product: computer vision, synthetic data and LLMs.</p>
+  <p class="sum">AI engineer with an industrial engineering background. I build AI tools end to end, from research to product: computer vision, synthetic data and LLMs.</p>
 
   <h2>Experience</h2>
   <div class="entry"><b>LAAS-CNRS, Toulouse · Final-year internship, AI engineer</b><span class="when">2026</span>
@@ -40,7 +38,7 @@
     <ul>
       <li>Designed LARDON, an end-to-end pipeline generating synthetic approaches to stress-test an onboard runway detector (YOLOv8) and its safety monitors.</li>
       <li>Constrained scenarios (TAF, z3 solver), Ornstein-Uhlenbeck trajectories, automated rendering in X-Plane 12 with 22 weather profiles and 26 sensor faults.</li>
-      <li>Ground truth by geometric projection (LARD: ONERA, IRT Saint Exupéry, Airbus); evaluation with IoU, AP and F1, and safety metrics for the ML monitors.</li>
+      <li>Ground truth by geometric projection (LARD: ONERA, IRT Saint Exupéry, Airbus); evaluation with IoU, AP and F1; computation chain for the monitors' safety metrics.</li>
       <li>Official version hosted on the LAAS GitLab; scientific paper in progress.</li>
     </ul></div>
   <div class="entry"><b>Artemis · Independent project, AI tool for construction</b><span class="when">2026</span>
@@ -61,17 +59,16 @@
   <dl class="kv">
     <dt>AI and ML</dt><dd>Computer vision (YOLOv8, object detection), model evaluation and robustness, ML monitoring, synthetic data, AI pipeline optimisation</dd>
     <dt>Generative AI</dt><dd>LLMs and the Claude API (prompts, structured outputs, caching), image generation (Stable Diffusion, ComfyUI), LoRA training</dd>
+    <dt>Development</dt><dd>Python, PyTorch, Flask, htmx, SQLite, pytest, Docker, GitHub Actions</dd>
     <dt>Domains</dt><dd>Aeronautics (vision-based landing, X-Plane 12 simulation) · Construction (fire doors, technical approvals)</dd>
     <dt>Languages</dt><dd>French (native) · English (fluent) · Russian (fluent)</dd>
   </dl>
 </article>
 </main>
-<dialog class="lightbox" id="lightbox" aria-label="Enlarged image"><button type="button" class="close" aria-label="Close">×</button><img alt=""></dialog>
-<script src="/ilias-ibishev-q7k2/assets/bg.js?v=nuage4" defer></script>
-<script src="/ilias-ibishev-q7k2/assets/zoom.js?v=nuage4" defer></script>
+<script src="/ilias-ibishev-q7k2/assets/bg.js?v=approche1" defer></script>
 <footer class="wrap">
-  <span>Ilias Ibishev · AI engineer · La Louvière, Belgium</span>
-  <span><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a> · <a href="https://github.com/Shishiroro">GitHub</a> · <a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
+  <span>La Louvière, Belgium</span>
+  <span><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a><a href="https://github.com/Shishiroro">GitHub</a><a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
 </footer>
 </body>
 </html>
