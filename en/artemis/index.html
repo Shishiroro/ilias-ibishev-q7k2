@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-tint="artemis">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,13 +17,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css?v=nuage6">
+<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css?v=teinte1">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <header class="wrap top">
   <a class="me" href="/ilias-ibishev-q7k2/en/">Ilias Ibishev</a>
-  <nav aria-label="Pages"><a href="/ilias-ibishev-q7k2/en/lardon/">LARDON</a><a href="/ilias-ibishev-q7k2/en/artemis/" aria-current=page>Artemis</a><a href="/ilias-ibishev-q7k2/en/cv/">Résumé</a><span class="lang" aria-label="Language"><a href="/ilias-ibishev-q7k2/artemis/" hreflang="fr" lang="fr">FR</a><span>EN</span></span></nav>
+  <nav aria-label="Pages"><a href="/ilias-ibishev-q7k2/en/lardon/">LARDON</a><a href="/ilias-ibishev-q7k2/en/artemis/" aria-current="page">Artemis</a><a href="/ilias-ibishev-q7k2/en/cv/">Résumé</a><span class="lang" aria-label="Language"><a href="/ilias-ibishev-q7k2/artemis/" hreflang="fr" lang="fr">FR</a><span>EN</span></span></nav>
 </header>
 <main>
 <section class="wrap phead" style="grid-template-columns:minmax(0,1fr)">
@@ -59,14 +59,14 @@
   <div class="prose">
     <div>
       <h2>My AI choices</h2>
-      <ul class="stack"><li>Python</li><li>LLM</li><li>Flask · htmx</li><li>SQLite</li><li>pytest</li><li>GitHub Actions</li></ul>
+      <ul class="stack"><li>Python</li><li>Claude API</li><li>Flask · htmx</li><li>SQLite</li><li>pytest</li><li>GitHub Actions</li></ul>
       <p class="note" style="margin-top:22px">Built as a pair with Axel Hoffmann (backend and infrastructure). The code is private; I can walk through it in an interview.</p>
     </div>
     <dl class="choices">
       <div><dt>Structured outputs</dt><dd>The model fills a fixed JSON schema that the tool turns into a report and a PDF.</dd></div>
       <div><dt>References double-checked, without AI</dt><dd>The tool checks that every paragraph cited is really on the stated page of the approval.</dd></div>
       <div><dt>No OK without evidence</dt><dd>If the approval has expired, has too low a rating, or no reference can be found, the tool adds a reservation or lowers the verdict itself.</dd></div>
-      <div><dt>Reliability is measured</dt><dd>A test bench of 60 made-up files (569 doors, with traps) counts the doors wrongly approved. The answer key is computed by a program, without AI.</dd></div>
+      <div><dt>A test bench for serious errors</dt><dd>60 made-up files (569 doors, with traps) are used to count the doors wrongly approved. The answer key is computed by a program, without AI.</dd></div>
       <div><dt>Controlled cost</dt><dd>Prompt caching between the two steps of the analysis, and the cost tracked for each file.</dd></div>
       <div><dt>People decide</dt><dd>The model asks instead of guessing. The estimator reviews, corrects and has the last word.</dd></div>
     </dl>
@@ -78,12 +78,13 @@
 </section>
 </main>
 <dialog class="lightbox" id="lightbox" aria-label="Enlarged image"><button type="button" class="close" aria-label="Close">×</button><img alt=""></dialog>
-<script src="/ilias-ibishev-q7k2/assets/bg.js?v=nuage4" defer></script>
-<script src="/ilias-ibishev-q7k2/assets/zoom.js?v=nuage4" defer></script>
-<script src="/ilias-ibishev-q7k2/assets/demo.js?v=nuage5" defer></script>
+<script src="/ilias-ibishev-q7k2/assets/bg.js?v=teinte1" defer></script>
+<script src="/ilias-ibishev-q7k2/assets/zoom.js?v=teinte1" defer></script>
+<script src="/ilias-ibishev-q7k2/assets/demo.js?v=teinte1" defer></script>
 <footer class="wrap">
   <span>Ilias Ibishev · AI engineer · La Louvière, Belgium</span>
   <span><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a> · <a href="https://github.com/Shishiroro">GitHub</a> · <a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
+  <button class="pause" id="pause" type="button" hidden data-pause="Stop the animated background" data-play="Play the animated background"></button>
 </footer>
 </body>
 </html>

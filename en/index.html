@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-tint="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css?v=nuage6">
+<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css?v=teinte1">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -33,7 +33,7 @@
       <p class="lead" style="margin-top:14px">AI engineer · machine learning and computer vision</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:18px">
-      <p>Industrial engineer in AI and Big Data. I build AI tools end to end, from research to product: computer vision, synthetic data and LLMs.</p>
+      <p>In 2026 I built a pipeline that simulates landings to stress-test a runway detector, at LAAS-CNRS, and, with a partner, a tool that checks fire doors against their technical approvals.</p>
       <div class="ctas"><a class="btn" href="/ilias-ibishev-q7k2/en/cv/">See my résumé</a><a class="btn alt" href="mailto:ibishev@artemis-tech.be">Email me</a></div>
     </div>
   </div>
@@ -42,19 +42,19 @@
 <section class="wrap" style="padding-top:clamp(24px,4vw,48px)">
   <h2 style="margin-bottom:28px">Two projects, from research to product</h2>
   <div class="plates">
-    <article class="plate rise">
+    <article class="plate rise" data-tint="lardon">
       <span class="tag">LAAS-CNRS · Toulouse · 2026</span>
-      <img src="/ilias-ibishev-q7k2/lardon/rendu-detection-1.jpg" alt="Approach rendered by LARDON, with the runway detected by YOLOv8." width="900" height="900" loading="lazy">
-      <h3>Data generation for evaluating monitors of safety-critical ML models: application to runway detection</h3>
+      <img src="/ilias-ibishev-q7k2/lardon/rendu-detection-1.webp" alt="Approach rendered by LARDON, with the runway detected by YOLOv8." width="900" height="900" loading="lazy">
+      <h3>LARDON: simulated landings to stress-test an AI that detects the runway</h3>
       <p class="muted">My master's thesis. An end-to-end pipeline that generates realistic landing approaches in X-Plane 12, applies weather and sensor faults and computes the ground truth, to stress-test a YOLOv8 runway detector and its safety monitors.</p>
-      <ul class="facts"><li><b>980</b><span>runways, 259 airports</span></li><li><b>22</b><span>weather profiles</span></li><li><b>26</b><span>sensor faults</span></li></ul>
+      <ul class="facts"><li><b>980</b><span>runways available</span></li><li><b>22</b><span>weather profiles</span></li><li><b>26</b><span>sensor faults</span></li></ul>
       <a class="btn big-btn" href="/ilias-ibishev-q7k2/en/lardon/">Read →</a>
     </article>
-    <article class="plate red rise">
+    <article class="plate red rise" data-tint="artemis">
       <span class="tag">Independent project · 2026</span>
       <img src="/ilias-ibishev-q7k2/artemis/artemis-demo-en.jpg?v=3" alt="Artemis demo, made-up example: a double door, and the page of the approval that answers one of the client's requirements." width="1600" height="900" loading="lazy">
       <h3>Artemis: checking fire doors one by one against their technical approvals</h3>
-      <p class="muted">An independent project for a Belgian wooden door manufacturer. The tool reads the specification with an AI model, compares every door with the approvals, asks the specialist its questions, then gives a verdict per door, backed by the page of the approval, and the schedule.</p>
+      <p class="muted">An independent project, built as a pair, for a Belgian wooden door manufacturer. The tool reads the specification with an AI model, compares every door with the approvals, asks the specialist its questions, then gives a verdict per door, backed by the page of the approval, and the schedule.</p>
       <ul class="facts one"><li><b>62 doors in 11 min</b><span>a real file, with a 52-page specification</span></li></ul>
       <a class="btn big-btn red" href="/ilias-ibishev-q7k2/en/artemis/">Read →</a>
     </article>
@@ -86,6 +86,7 @@
       <div class="skills" style="grid-template-columns:minmax(0,1fr)">
         <div><b>AI and ML</b><p>Computer vision (YOLOv8), model evaluation and robustness, ML monitoring, synthetic data.</p></div>
         <div><b>Generative AI</b><p>LLMs and the Claude API (prompts, structured outputs, caching), Stable Diffusion, ComfyUI, LoRA training.</p></div>
+        <div><b>Development</b><p>Python, PyTorch, Flask, SQLite, pytest, Docker, GitHub Actions.</p></div>
         <div><b>Languages</b><p>French (native), English and Russian (fluent).</p></div>
       </div>
     </div>
@@ -93,11 +94,12 @@
 </section>
 </main>
 <dialog class="lightbox" id="lightbox" aria-label="Enlarged image"><button type="button" class="close" aria-label="Close">×</button><img alt=""></dialog>
-<script src="/ilias-ibishev-q7k2/assets/bg.js?v=nuage4" defer></script>
-<script src="/ilias-ibishev-q7k2/assets/zoom.js?v=nuage4" defer></script>
+<script src="/ilias-ibishev-q7k2/assets/bg.js?v=teinte1" defer></script>
+<script src="/ilias-ibishev-q7k2/assets/zoom.js?v=teinte1" defer></script>
 <footer class="wrap">
   <span>Ilias Ibishev · AI engineer · La Louvière, Belgium</span>
   <span><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a> · <a href="https://github.com/Shishiroro">GitHub</a> · <a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
+  <button class="pause" id="pause" type="button" hidden data-pause="Stop the animated background" data-play="Play the animated background"></button>
 </footer>
 </body>
 </html>
