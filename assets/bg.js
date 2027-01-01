@@ -1,6 +1,8 @@
 // Animated point-cloud terrain behind every page (canvas#bg).
 // The terrain flows toward the viewer, a LiDAR-like scan beam sweeps it, and the pointer tilts the camera a little.
-// Its tint follows the page: red for LARDON, warm wood for Artemis, lavender elsewhere. It dims as you scroll so text stays readable.
+// Its tint follows the project: red for LARDON, warm wood for Artemis, lavender elsewhere. On the home page it changes,
+// with the whole page (html[data-tint], see site.css), while a project card is pointed at, focused or, on touch screens, in the middle.
+// It dims as you scroll so text stays readable. 30 frames per second; it stops while a demo video plays or when the visitor stops it.
 // With a mouse, the cursor acts as a scanner lens: nearby points rise and brighten, and a soft glow follows it.
 // With "reduce motion" on, it is drawn once and stays still, without the cursor effect.
 (() => {
@@ -8,15 +10,24 @@
   if (!cv || !cv.getContext) return;
   const ctx = cv.getContext("2d");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const root = document.documentElement;
   const path = location.pathname;
-  const page = /\/lardon\//.test(path) ? "lardon" : /\/artemis\//.test(path) ? "artemis" : "home";
   const isHome = !/\/(lardon|artemis|cv)\//.test(path);
   const THEMES = {
     home:    [[216, 208, 255], [169, 155, 255], [139, 124, 246], [244, 240, 255]],
     lardon:  [[255, 196, 204], [226, 71, 94], [150, 32, 52], [255, 234, 238]],
     artemis: [[236, 196, 158], [196, 122, 69], [128, 78, 40], [252, 232, 210]]
   };
-  const cols = THEMES[page].map((c) => "rgb(" + c.join(",") + ")");
+  const now = THEMES[root.dataset.tint].map((c) => c.slice());
+  let cols = [];
+  const paint = () => { cols = now.map((c) => "rgb(" + c.map(Math.round).join(",") + ")"); };
+  const blend = (k) => { // moves the current colours towards those of the page's tint
+    const to = THEMES[root.dataset.tint];
+    let far = 0;
+    now.forEach((c, i) => c.forEach((v, n) => { const d = to[i][n] - v; far = Math.max(far, Math.abs(d)); c[n] += d * k; }));
+    if (far > 0.5) paint();
+  };
+  paint();
   const NX = 150, NZ = 84, DZ = 0.52, DU = 0.42, Z0 = 2.4, ZMAX = Z0 + NZ * DZ, CAMH = 2.6, SPEED = 1.1;
   let W = 0, H = 0, camX = 0, camXT = 0, camY = 0, camYT = 0;
   // Cursor lens: points under the pointer rise and light up; a soft glow follows it.
@@ -26,16 +37,16 @@
   const glow = fine ? document.createElement("div") : null;
   if (glow) {
     glow.setAttribute("aria-hidden", "true");
-    glow.style.cssText = "position:fixed;left:0;top:0;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(circle," + "rgba(" + THEMES[page][1].join(",") + ",.2) 0%,rgba(" + THEMES[page][1].join(",") + ",.06) 40%,transparent 70%)";
+    glow.style.cssText = "position:fixed;left:0;top:0;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 20%,transparent) 0%,color-mix(in srgb,var(--acc) 6%,transparent) 40%,transparent 70%)";
     document.body.appendChild(glow);
   }
 
   const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     W = innerWidth; H = innerHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (reduce) draw(0);
+    if (reduce || !raf) draw(clock);
   };
 
   const height = (u, z, t) =>
@@ -88,7 +99,51 @@
     ctx.globalAlpha = 1;
   };
 
-  const loop = (ms) => { draw(ms); requestAnimationFrame(loop); };
+  let clock = 0, last = 0, raf = 0, video = false, stopped = false;
+  try { stopped = localStorage.getItem("fond") === "pause"; } catch {}
+  const loop = (ms) => {
+    raf = 0;
+    if (stopped || video) return;
+    raf = requestAnimationFrame(loop);
+    if (ms - last < 30) return;
+    clock += Math.min(100, ms - last); last = ms;
+    blend(0.12); draw(clock);
+  };
+  const wake = () => { if (!reduce && !raf && !stopped && !video) raf = requestAnimationFrame(loop); };
+  const still = () => { if (!raf) { blend(1); draw(clock); } }; // the background is stopped: one frame is enough
+
+  // Home page: the colour follows the project card in use.
+  const cards = [...document.querySelectorAll(".plate[data-tint]")];
+  const tint = (name) => { if (root.dataset.tint !== name) { root.dataset.tint = name; still(); } };
+  if (cards.length && matchMedia("(hover: hover)").matches) {
+    for (const c of cards) {
+      c.addEventListener("pointerenter", () => tint(c.dataset.tint));
+      c.addEventListener("pointerleave", () => tint("home"));
+      c.addEventListener("focusin", () => tint(c.dataset.tint));
+      c.addEventListener("focusout", () => tint("home"));
+    }
+  } else if (cards.length) {
+    const seen = new Set();
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+      const c = cards.find((x) => seen.has(x));
+      tint(c ? c.dataset.tint : "home");
+    }, { rootMargin: "-50% 0px -50% 0px" }); // the card that crosses the middle of the screen
+    cards.forEach((c) => io.observe(c));
+  }
+
+  const button = document.getElementById("pause");
+  if (button && !reduce) {
+    const show = () => { button.textContent = stopped ? button.dataset.play : button.dataset.pause; };
+    button.hidden = false; show();
+    button.addEventListener("click", () => {
+      stopped = !stopped;
+      try { localStorage.setItem("fond", stopped ? "pause" : "lecture"); } catch {}
+      show(); wake();
+    });
+  }
+  const film = document.getElementById("film");
+  if (film) for (const type of ["play", "pause", "ended"]) film.addEventListener(type, () => { video = !film.paused && !film.ended; wake(); });
   addEventListener("resize", resize);
   if (reduce) addEventListener("scroll", () => draw(0), { passive: true });
   else addEventListener("pointermove", (e) => {
@@ -101,5 +156,5 @@
   }, { passive: true });
   if (glow) document.documentElement.addEventListener("pointerleave", () => { glow.style.opacity = "0"; mx = my = -9999; });
   resize();
-  if (!reduce) requestAnimationFrame(loop);
+  wake();
 })();

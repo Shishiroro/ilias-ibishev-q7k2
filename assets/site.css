@@ -5,9 +5,13 @@
    TYPE   Inter Tight (titres), Inter (texte), IBM Plex Mono (données, instruments)
    LAYOUT héros plein écran au-dessus du terrain ; panneaux translucides qui défilent par-dessus */
 :root{color-scheme:dark;--bg:#050507;--bg2:rgba(14,13,22,.72);--panel:rgba(8,8,12,.7);--ink:#EDEBFA;--muted:#B3AFCB;--line:rgba(196,181,253,.18);--blue:#E2475E;--red:#C47A45;--acc:#C4B5FD;--head:"Inter Tight",Inter,system-ui,sans-serif;--serif:Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+/* the whole page takes the colour of the project: on its page, and on the home page while its card is in use (assets/bg.js) */
+:root[data-tint=lardon]{--bg:#200811;--bg2:rgba(32,10,18,.72);--panel:rgba(24,7,13,.72);--muted:#CFB2BA;--line:rgba(240,110,130,.24);--acc:#FF9DAC}
+:root[data-tint=artemis]{--bg:#1D1107;--bg2:rgba(32,20,11,.72);--panel:rgba(24,15,8,.72);--muted:#CDBAA8;--line:rgba(214,147,95,.26);--acc:#EDB98C}
 @view-transition{navigation:auto}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px;background:var(--bg)}
+html{scroll-padding-top:90px;background:var(--bg);transition:background-color .6s}
+.top,.plate,.others article,.tl li,.skills div,footer{transition:background-color .6s,border-color .6s}
 body{margin:0;background:transparent;color:var(--ink);font:16.5px/1.65 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
 #bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none}
 a{color:inherit;text-underline-offset:3px}
@@ -26,7 +30,7 @@ p{margin:0;max-width:66ch}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* header */
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:14px;border-bottom:1px solid var(--line);background:rgba(5,5,7,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);width:100%;padding-inline:max(16px,calc((100% - 1180px)/2))}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);width:100%;padding-inline:max(16px,calc((100% - 1180px)/2))}
 .me{font:700 1.05rem var(--head);text-decoration:none;margin-right:auto;display:inline-flex;align-items:center;gap:10px}
 .me::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
 .top nav{display:flex;gap:clamp(12px,2.4vw,28px);flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:.88rem}
@@ -251,3 +255,12 @@ h1.long{font-size:clamp(2rem,4.2vw,3.3rem)}
 .big.three{column-gap:clamp(20px,3.4vw,44px)}
 .nb{white-space:nowrap}
 @media (min-width:761px){.big.three b{font-size:clamp(1.9rem,4.2vw,3rem)}}
+
+/* one line of navigation on phones; the background can be stopped from the footer */
+@media (max-width:600px){.top{flex-wrap:nowrap;gap:8px;padding-block:8px}.top nav{flex-wrap:nowrap;gap:11px;font-size:.78rem}.me{font-size:.9rem;gap:7px;white-space:nowrap}.top nav .lang a,.lang span{padding:8px 7px;font-size:.72rem}}
+footer a{display:inline-block;padding-block:8px}
+.pause{font:400 .82rem var(--mono);color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+.pause:hover{color:var(--ink);border-color:var(--acc)}.pause[hidden]{display:none}
+@media (max-width:700px){.lightbox{max-width:100vw;max-height:100vh;overflow:auto}.lightbox img{max-width:none;max-height:none;width:100vw}.lightbox img.wideimg{width:auto;height:72svh}.lightbox .close{position:fixed;top:12px;right:12px}}
+@page{size:A4;margin:12mm 14mm}
+@media print{:root,html,body{background:#fff!important}main.wrap{width:100%}body{font-size:9pt;line-height:1.42}.sheet{max-width:none;margin:0}.sheet h1{font-size:25pt!important}.sheet header{flex-wrap:nowrap;padding-bottom:10px}.sheet address{font-size:8pt;flex:none}.sheet .sum{margin-top:10px}.sheet h2{font-size:9pt;margin-top:13px;break-after:avoid}.entry{padding-top:7px;break-inside:avoid}.entry p,.entry ul,.kv{font-size:8.7pt}.kv{gap:4px 14px;padding-top:7px}}

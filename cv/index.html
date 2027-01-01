@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-tint="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,13 +15,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css?v=nuage6">
+<link rel="stylesheet" href="/ilias-ibishev-q7k2/assets/site.css?v=teinte1">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <header class="wrap top">
   <a class="me" href="/ilias-ibishev-q7k2/">Ilias Ibishev</a>
-  <nav aria-label="Pages"><a href="/ilias-ibishev-q7k2/lardon/">LARDON</a><a href="/ilias-ibishev-q7k2/artemis/">Artemis</a><a href="/ilias-ibishev-q7k2/cv/" aria-current=page>CV</a><span class="lang" aria-label="Langue"><span>FR</span><a href="/ilias-ibishev-q7k2/en/cv/" hreflang="en" lang="en">EN</a></span></nav>
+  <nav aria-label="Pages"><a href="/ilias-ibishev-q7k2/lardon/">LARDON</a><a href="/ilias-ibishev-q7k2/artemis/">Artemis</a><a href="/ilias-ibishev-q7k2/cv/" aria-current="page">CV</a><span class="lang" aria-label="Langue"><span>FR</span><a href="/ilias-ibishev-q7k2/en/cv/" hreflang="en" lang="en">EN</a></span></nav>
 </header>
 <main class="wrap">
 <div class="ctas no-print" style="padding-top:28px">
@@ -30,9 +30,9 @@
 <article class="sheet">
   <header>
     <div><h1 style="font-size:clamp(2.2rem,5vw,3.2rem)">Ilias Ibishev</h1><p class="role">Ingénieur IA · Machine learning et vision par ordinateur</p></div>
-    <address>La Louvière, Belgique<br><a href="tel:+32499458045">+32 499 45 80 45</a><br><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a><br><a href="https://github.com/Shishiroro">github.com/Shishiroro</a><br><a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">linkedin.com/in/ilias-ibishev</a></address>
+    <address>Basé en Belgique (La Louvière),<br>prêt à me déplacer<br><a href="tel:+32499458045">+32 499 45 80 45</a><br><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a><br><a href="https://github.com/Shishiroro">github.com/Shishiroro</a><br><a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">linkedin.com/in/ilias-ibishev</a></address>
   </header>
-  <p class="sum">Ingénieur industriel en IA et Big Data. Je conçois des outils d'IA de bout en bout, de la recherche au produit : vision par ordinateur, données synthétiques et LLM.</p>
+  <p class="sum">Ingénieur industriel en IA et Big Data. Je conçois des outils d'IA de bout en bout, de la recherche au produit : vision par ordinateur, données synthétiques et LLM.</p>
 
   <h2>Expérience</h2>
   <div class="entry"><b>LAAS-CNRS, Toulouse · Stage de fin d'études, ingénieur IA</b><span class="when">2026</span>
@@ -40,18 +40,18 @@
     <ul>
       <li>Conception de LARDON, pipeline de bout en bout qui génère des approches synthétiques pour éprouver un détecteur de piste embarqué (YOLOv8) et ses moniteurs de sûreté.</li>
       <li>Scénarios sous contraintes (TAF, solveur z3), trajectoires par processus d'Ornstein-Uhlenbeck, rendu automatisé dans X-Plane 12 avec 22 profils météo et 26 fautes capteur.</li>
-      <li>Vérité terrain par projection géométrique (LARD : ONERA, IRT Saint Exupéry, Airbus) ; évaluation par IoU, AP et F1, et métriques de sûreté des moniteurs ML.</li>
-      <li>Version officielle hébergée sur le GitLab du LAAS ; rédaction d'un article scientifique.</li>
+      <li>Vérité terrain par projection géométrique (LARD : ONERA, IRT Saint Exupéry, Airbus) ; évaluation par IoU, AP et F1 ; chaîne de calcul des métriques de sûreté des moniteurs.</li>
+      <li>Version officielle hébergée sur le GitLab du LAAS ; rédaction d'un article scientifique.</li>
     </ul></div>
   <div class="entry"><b>Artemis · Projet indépendant, outil IA pour la construction</b><span class="when">2026</span>
     <p>Vérification de conformité de portes coupe-feu pour un fabricant belge de portes en bois.</p>
     <ul>
-      <li>Outil web qui confronte la demande d'un client aux agréments techniques (PV ATG) via l'API Claude : verdict par porte, page du PV citée, questions au client, rapport PDF.</li>
-      <li>Dossier de 62 portes (cahier des charges de 52 pages) analysé en 11 minutes ; citations vérifiées automatiquement, coût suivi, chiffrage depuis des grilles Excel en cours de développement.</li>
-      <li>Interface FR/EN/NL ; Python, Flask, htmx, SQLite, pytest, CI GitHub Actions ; développé en binôme. Démo : <a href="https://artemis-tech.be/">artemis-tech.be</a></li>
+      <li>Outil web qui confronte la demande d'un client aux agréments techniques (PV ATG) via l'API Claude : verdict par porte, page du PV citée, questions au client, rapport PDF.</li>
+      <li>Dossier de 62 portes (cahier des charges de 52 pages) analysé en 11 minutes ; citations vérifiées automatiquement, coût suivi, chiffrage depuis des grilles Excel en cours de développement.</li>
+      <li>Interface FR/EN/NL ; Python, Flask, htmx, SQLite, pytest, CI GitHub Actions ; développé en binôme. Démo : <a href="https://artemis-tech.be/">artemis-tech.be</a></li>
     </ul></div>
   <div class="entry"><b>Burniaux Consulting · Stage de bachelier, DevOps</b><span class="when">2023 – 2024</span>
-    <ul><li>Chaîne CI/CD : conteneurs Docker, tests et déploiements automatisés (GitHub Actions).</li></ul></div>
+    <ul><li>Chaîne CI/CD : conteneurs Docker, tests et déploiements automatisés (GitHub Actions).</li></ul></div>
 
   <h2>Formation</h2>
   <div class="entry"><b>Master en sciences de l'ingénieur industriel · HEH, Mons</b><span class="when">2024 – 2026</span><p>Orientation Informatique, option Intelligence artificielle et Big Data.</p></div>
@@ -61,17 +61,19 @@
   <dl class="kv">
     <dt>IA et ML</dt><dd>Vision par ordinateur (YOLOv8, détection d'objets), évaluation et robustesse de modèles, monitoring ML, données synthétiques, optimisation de pipelines IA</dd>
     <dt>IA générative</dt><dd>LLM et API Claude (prompts, sorties structurées, cache), génération d'images (Stable Diffusion, ComfyUI), entraînement de LoRA</dd>
+    <dt>Développement</dt><dd>Python, PyTorch, Flask, htmx, SQLite, pytest, Docker, GitHub Actions</dd>
     <dt>Domaines</dt><dd>Aéronautique (atterrissage par vision, simulation X-Plane 12) · Construction (portes coupe-feu, agréments techniques)</dd>
     <dt>Langues</dt><dd>Français (langue maternelle) · Anglais (courant) · Russe (courant)</dd>
   </dl>
 </article>
 </main>
 <dialog class="lightbox" id="lightbox" aria-label="Image agrandie"><button type="button" class="close" aria-label="Fermer">×</button><img alt=""></dialog>
-<script src="/ilias-ibishev-q7k2/assets/bg.js?v=nuage4" defer></script>
-<script src="/ilias-ibishev-q7k2/assets/zoom.js?v=nuage4" defer></script>
+<script src="/ilias-ibishev-q7k2/assets/bg.js?v=teinte1" defer></script>
+<script src="/ilias-ibishev-q7k2/assets/zoom.js?v=teinte1" defer></script>
 <footer class="wrap">
   <span>Ilias Ibishev · Ingénieur IA · La Louvière, Belgique</span>
   <span><a href="mailto:ibishev@artemis-tech.be">ibishev@artemis-tech.be</a> · <a href="https://github.com/Shishiroro">GitHub</a> · <a href="https://www.linkedin.com/in/ilias-ibishev-3b4424388">LinkedIn</a></span>
+  <button class="pause" id="pause" type="button" hidden data-pause="Arrêter le fond animé" data-play="Relancer le fond animé"></button>
 </footer>
 </body>
 </html>

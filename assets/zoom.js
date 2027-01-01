@@ -10,6 +10,7 @@
     const small = link.querySelector("img");
     img.src = link.href;
     img.alt = small ? small.alt : "";
+    img.classList.toggle("wideimg", !!small && small.width > small.height * 1.3); // on phones, wide diagrams fill the height and scroll sideways
     box.showModal();
   });
   box.addEventListener("click", (e) => { if (e.target === box || e.target.closest(".close")) box.close(); });
