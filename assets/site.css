@@ -101,7 +101,7 @@ p{margin:0;max-width:64ch;text-wrap:pretty}
 h1.long{font-size:clamp(1.7rem,3.3vw,2.6rem)}
 .meta{list-style:none;margin:0;padding:0;font-size:.92rem}
 .meta li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
-.meta li span:first-child{color:var(--muted)}
+.meta li span:first-child{color:var(--muted);white-space:nowrap}
 .meta li span:last-child{text-align:right}
 .prose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,60px)}
 .prose p+p{margin-top:14px}
